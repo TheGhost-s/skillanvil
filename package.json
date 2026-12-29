@@ -1,0 +1,56 @@
+{
+  "name": "skillanvil",
+  "version": "1.0.0",
+  "description": "Forge, audit, compress, sync, and package production-grade AI Agent Skills (SKILL.md) across Antigravity, Claude Code, Cursor, Codex, Windsurf, and Copilot.",
+  "type": "module",
+  "license": "MIT",
+  "author": "AL | Sharif (@TheGhost-s)",
+  "homepage": "https://theghost-s.github.io/skillanvil/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/TheGhost-s/skillanvil.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TheGhost-s/skillanvil/issues"
+  },
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "skill-md",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex",
+    "mcp",
+    "security-scanner",
+    "token-optimization",
+    "prompt-injection"
+  ],
+  "bin": {
+    "skillanvil": "./cli/bin/skillanvil.mjs"
+  },
+  "exports": {
+    ".": "./cli/lib/auditor.mjs",
+    "./parser": "./cli/lib/parser.mjs",
+    "./rules": "./cli/lib/rules.mjs",
+    "./syncer": "./cli/lib/syncer.mjs",
+    "./compressor": "./cli/lib/compressor.mjs",
+    "./packager": "./cli/lib/packager.mjs"
+  },
+  "files": [
+    "cli/",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "audit:examples": "node ./cli/bin/skillanvil.mjs audit ./examples --strict",
+    "audit:self": "node ./cli/bin/skillanvil.mjs audit ./examples --strict",
+    "audit:pro": "node ./cli/bin/skillanvil.mjs audit ./skills-pro --strict",
+    "pack:pro": "node ./cli/bin/skillanvil.mjs pack ./skills-pro --out ./dist/marketplace",
+    "build:all": "npm test && npm run audit:examples"
+  }
+}

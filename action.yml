@@ -1,0 +1,37 @@
+name: "SkillAnvil Audit & Token-Budget Gate"
+description: "Audit AI Agent Skills (SKILL.md, AGENTS.md, CLAUDE.md, .cursorrules) for prompt injection, credential exfiltration, spec compliance, and token bloat."
+author: "AL | Sharif (@TheGhost-s)"
+branding:
+  icon: "shield"
+  color: "orange"
+
+inputs:
+  path:
+    description: "Directory or file path to audit"
+    required: false
+    default: "."
+  min-score:
+    description: "Minimum acceptable trust & quality score (0-100)"
+    required: false
+    default: "85"
+  strict:
+    description: "Fail workflow on WARN verdicts in addition to BLOCK"
+    required: false
+    default: "false"
+  sarif-out:
+    description: "Optional path to write SARIF 2.1.0 security report for GitHub Code Scanning"
+    required: false
+    default: "skillanvil-results.sarif"
+
+runs:
+  using: "composite"
+  steps:
+    - name: Run SkillAnvil Audit
+      shell: bash
+      run: |
+        STRICT_FLAG=""
+        if [ "${{ inputs.strict }}" = "true" ]; then
+          STRICT_FLAG="--strict"
+        fi
+        node "${{ github.action_path }}/cli/bin/skillanvil.mjs" audit "${{ inputs.path }}" --sarif --out "${{ inputs.sarif-out }}" --min-score "${{ inputs.min-score }}" $STRICT_FLAG
+        node "${{ github.action_path }}/cli/bin/skillanvil.mjs" audit "${{ inputs.path }}" --md >> "$GITHUB_STEP_SUMMARY" || true

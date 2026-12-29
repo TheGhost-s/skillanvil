@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>SkillAnvil Inspector</title>
+  <link rel="stylesheet" href="sidepanel.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <img src="../icons/icon-48.png" alt="SkillAnvil" width="24" height="24">
+      <div>
+        <h1>SkillAnvil</h1>
+        <p class="subtitle">Local Skill Security &amp; Token Inspector</p>
+      </div>
+    </div>
+    <span id="tier-pill" class="tier-pill">FREE</span>
+  </header>
+
+  <main class="container">
+    <section class="actions-bar" aria-label="Scanner controls">
+      <button id="scan-tab-btn" type="button" class="btn btn-primary">Scan Active Tab</button>
+      <button id="safe-copy-btn" type="button" class="btn" disabled>Safe Copy</button>
+      <button id="save-vault-btn" type="button" class="btn" disabled>Save to Vault</button>
+    </section>
+
+    <section id="score-card" class="card score-card" aria-live="polite">
+      <div class="score-row">
+        <div id="grade-box" class="grade-box">—</div>
+        <div class="score-meta">
+          <div id="skill-name" class="skill-title">Open a SKILL.md on GitHub or paste below</div>
+          <div id="verdict-line" class="muted">100% local scan — zero data leaves your browser.</div>
+        </div>
+      </div>
+      <dl class="metrics-grid">
+        <div>
+          <dt>Trust Score</dt>
+          <dd id="metric-score">—</dd>
+        </div>
+        <div>
+          <dt>Est. Tokens</dt>
+          <dd id="metric-tokens">—</dd>
+        </div>
+        <div>
+          <dt>Est. $/mo</dt>
+          <dd id="metric-cost">—</dd>
+        </div>
+      </dl>
+    </section>
+
+    <section class="card">
+      <h2>Findings (<span id="finding-count">0</span>)</h2>
+      <ul id="findings-list" class="findings-list">
+        <li class="empty">No scan executed yet.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <label for="paste-input" class="field-label">Quick Paste Audit (Any SKILL.md / AGENTS.md)</label>
+      <textarea id="paste-input" rows="5" placeholder="Paste SKILL.md content here for instant local security & token audit..."></textarea>
+      <button id="scan-paste-btn" type="button" class="btn btn-secondary">Audit Pasted Content</button>
+    </section>
+
+    <section class="card">
+      <div class="row-between">
+        <h2>Saved Local Vault (<span id="vault-count">0</span>)</h2>
+        <button id="clear-vault-btn" type="button" class="link-btn">Clear</button>
+      </div>
+      <ul id="vault-list" class="vault-list">
+        <li class="empty">No bookmarked skills yet.</li>
+      </ul>
+    </section>
+
+    <section class="card pro-box">
+      <h2>Unlock SkillAnvil Pro Vault</h2>
+      <p class="muted">Get all 8 verified Grade-A production skills (MCP Security, Postgres, Stripe/Polar, STRIDE API) + Pro ruleset.</p>
+      <label for="license-input" class="field-label">Polar / Gumroad License Key</label>
+      <div class="license-row">
+        <input id="license-input" type="text" placeholder="SKAN-PRO-XXXX-XXXX" autocomplete="off">
+        <button id="activate-btn" type="button" class="btn btn-primary">Activate</button>
+      </div>
+      <p id="license-status" class="muted" aria-live="polite"></p>
+      <a class="upgrade-link" href="https://zaedsafy.gumroad.com/l/ixaukh" target="_blank" rel="noopener noreferrer">Get Pro Vault ($19 one-time) →</a>
+    </section>
+  </main>
+
+  <script src="../shared/scanner-core.js"></script>
+  <script src="sidepanel.js"></script>
+</body>
+</html>

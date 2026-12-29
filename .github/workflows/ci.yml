@@ -1,0 +1,21 @@
+name: SkillAnvil CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Run Unit & Integration Tests
+        run: npm test
+      - name: Audit Open-Core Example Skills (Strict Grade-A Gate)
+        run: node ./cli/bin/skillanvil.mjs audit ./examples --strict --min-score 92
+      - name: Verify ZIP Packaging Pipeline
+        run: node ./cli/bin/skillanvil.mjs pack ./examples --out /tmp/skillanvil-ci-pack --min-score 92

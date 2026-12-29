@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      const saved = localStorage.getItem('skillanvil-color-scheme');
+      if (saved === 'light' || saved === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = saved;
+      }
+    } catch {}
+  </script>
+  <title>SkillAnvil — Audit, Compress &amp; Sync AI Agent Skills (SKILL.md)</title>
+  <meta name="description" content="Zero-dependency CLI, Manifest V3 Chrome Extension, and 8 production-grade SKILL.md kits for Antigravity, Claude Code, Cursor, and Codex. Audit supply-chain threats, cut context tokens by 50%, and sync everywhere.">
+  <meta property="og:title" content="SkillAnvil — The Forge for Production AI Agent Skills">
+  <meta property="og:description" content="Audit SKILL.md files for prompt injection &amp; token bloat, sync across 6 coding agents, and ship faster with 8 verified Pro Skills including MCP Security &amp; Postgres Zero-Downtime.">
+  <meta property="og:image" content="https://theghost-s.github.io/skillanvil/assets/og-card.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" type="image/png" href="assets/icon-128.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip_main">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a href="#top" class="brand-link">
+        <img src="assets/icon-128.png" alt="SkillAnvil mark" width="32" height="32">
+        <span class="brand-name">SkillAnvil</span>
+      </a>
+
+      <nav aria-label="Primary" class="primary-nav">
+        <ul>
+          <li><a href="#workbench" data-i18n="nav_workbench">Live Scanner</a></li>
+          <li><a href="#features" data-i18n="nav_features">CLI &amp; Extension</a></li>
+          <li><a href="#vault" data-i18n="nav_vault">8 Pro Skills</a></li>
+          <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-controls">
+        <button id="lang-toggle" type="button" class="control-btn" aria-label="Switch language to Arabic">
+          العربية
+        </button>
+        <button id="theme-toggle" type="button" class="control-btn" aria-label="Toggle color theme">
+          <span class="theme-label-dark" data-i18n="theme_dark">Dark</span>
+          <span class="theme-label-light" data-i18n="theme_light">Light</span>
+        </button>
+        <a href="#pricing" class="btn btn-primary btn-sm header-cta" data-i18n="nav_cta">Get Pro Vault</a>
+        <button
+          id="drawer-open"
+          type="button"
+          class="control-btn menu-trigger"
+          aria-label="Open navigation menu"
+          aria-expanded="false"
+          aria-controls="nav-drawer"
+        >
+          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+          <span class="menu-trigger-text" data-i18n="nav_menu">Menu</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MOBILE & TABLET NAVIGATION DRAWER (Native Modal Dialog) -->
+  <dialog id="nav-drawer" class="nav-drawer" aria-labelledby="drawer-title">
+    <div class="drawer-sheet">
+      <div class="drawer-head">
+        <a href="#top" class="brand-link drawer-nav-link">
+          <img src="assets/icon-128.png" alt="SkillAnvil mark" width="28" height="28">
+          <span id="drawer-title" class="brand-name">SkillAnvil</span>
+        </a>
+        <button id="drawer-close" type="button" class="icon-close-btn" aria-label="Close navigation menu" autofocus>×</button>
+      </div>
+
+      <nav aria-label="Mobile" class="drawer-nav">
+        <ul>
+          <li><a href="#workbench" class="drawer-nav-link" data-i18n="nav_workbench">Live Scanner</a></li>
+          <li><a href="#features" class="drawer-nav-link" data-i18n="nav_features">CLI &amp; Extension</a></li>
+          <li><a href="#vault" class="drawer-nav-link" data-i18n="nav_vault">8 Pro Skills</a></li>
+          <li><a href="#pricing" class="drawer-nav-link" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#faq" class="drawer-nav-link" data-i18n="nav_faq">FAQ</a></li>
+        </ul>
+      </nav>
+
+      <div class="drawer-foot">
+        <a href="#pricing" class="btn btn-primary drawer-cta" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock in Pro Vault ($19)</a>
+        <a href="https://github.com/TheGhost-s/skillanvil" class="btn btn-secondary drawer-cta" target="_blank" rel="noopener noreferrer" data-i18n="t1_cta">Clone on GitHub</a>
+      </div>
+    </div>
+  </dialog>
+
+  <main id="main-content">
+    <!-- HERO -->
+    <section id="top" class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i18n="hero_eyebrow">OPEN-CORE CLI • CHROME EXTENSION • 8 VERIFIED PRO SKILLS</p>
+          <h1 data-i18n="hero_title">Forge safer, leaner AI agent skills that actually ship.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">
+            Audit any <code>SKILL.md</code> for supply-chain prompt injections and hidden Unicode, trim 40–65% of wasted context tokens, sync once across Antigravity, Claude Code, Cursor &amp; Codex, or drop in 8 production-tested Pro Skills built to pay for themselves on day one.
+          </p>
+
+          <div class="hero-actions">
+            <a href="#workbench" class="btn btn-primary" data-i18n="hero_btn_scan">Try Live Scanner Free</a>
+            <a href="#vault" class="btn btn-secondary" data-i18n="hero_btn_vault">Explore 8 Pro Skills ($19)</a>
+          </div>
+
+          <figure class="cli-snippet">
+            <figcaption id="cli-caption" class="visually-hidden">Install and run SkillAnvil CLI</figcaption>
+            <pre role="region" aria-labelledby="cli-caption" tabindex="0"><code>npx skillanvil audit ./skills --strict &amp;&amp; npx skillanvil sync ./skills</code></pre>
+            <button id="copy-cli-btn" type="button" class="copy-inline-btn" data-i18n="copy_cmd">Copy</button>
+          </figure>
+
+          <dl class="hero-proof">
+            <div>
+              <dt data-i18n="stat_rules_label">Deterministic Rules</dt>
+              <dd>28</dd>
+            </div>
+            <div>
+              <dt data-i18n="stat_agents_label">Synced Agents</dt>
+              <dd>6</dd>
+            </div>
+            <div>
+              <dt data-i18n="stat_deps_label">Runtime Dependencies</dt>
+              <dd>0</dd>
+            </div>
+            <div>
+              <dt data-i18n="stat_grade_label">Pro Vault Audit Score</dt>
+              <dd>100/100</dd>
+            </div>
+          </dl>
+        </div>
+
+        <figure class="hero-media">
+          <img
+            src="assets/hero-forge.jpg"
+            alt="Precision matte-black machined aluminum anvil resting on travertine stone beside a brushed brass calibration ruler"
+            width="1344"
+            height="756"
+            fetchpriority="high"
+          >
+          <figcaption data-i18n="hero_caption">Zero-dependency static analysis + cross-agent compiler + Chrome Web Store inspector.</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE IN-BROWSER WORKBENCH -->
+    <section id="workbench" class="section surface-alt">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="wb_eyebrow">LIVE IN-BROWSER ENGINE — 100% CLIENT-SIDE</p>
+          <h2 data-i18n="wb_title">Audit &amp; compress any SKILL.md right now</h2>
+          <p class="section-sub" data-i18n="wb_sub">Nothing leaves your browser. Test a Dec-2026 supply-chain trap, a bloated skill burning $18/mo, or paste your own file.</p>
+        </div>
+
+        <div class="preset-bar" role="group" aria-label="Sample skills">
+          <button type="button" class="preset-btn active" data-preset="malicious" data-i18n="preset_malicious">1. Malicious Infostealer Trap</button>
+          <button type="button" class="preset-btn" data-preset="bloated" data-i18n="preset_bloated">2. Bloated Token-Burn Skill</button>
+          <button type="button" class="preset-btn" data-preset="pro" data-i18n="preset_pro">3. Grade-A MCP Security Pro Skill</button>
+        </div>
+
+        <div class="workbench-grid">
+          <div class="wb-editor card">
+            <div class="card-bar">
+              <label for="skill-editor" class="field-title" data-i18n="wb_input_label">SKILL.md / AGENTS.md Input</label>
+              <span id="editor-lines" class="mono muted">0 lines</span>
+            </div>
+            <textarea id="skill-editor" rows="15" spellcheck="false" aria-describedby="wb-hint"></textarea>
+            <p id="wb-hint" class="muted small" data-i18n="wb_hint">Live deterministic audit runs locally as you type or switch presets.</p>
+            <div class="wb-actions">
+              <button id="compress-btn" type="button" class="btn btn-primary" data-i18n="wb_btn_compress">Run Context Diet &amp; Sanitize</button>
+              <button id="copy-clean-btn" type="button" class="btn btn-secondary" data-i18n="wb_btn_copy">Copy Clean SKILL.md</button>
+            </div>
+          </div>
+
+          <div class="wb-results card" aria-live="polite">
+            <div class="verdict-banner">
+              <div id="wb-grade" class="grade-chip">—</div>
+              <div class="verdict-copy">
+                <h3 id="wb-verdict-title">Ready</h3>
+                <p id="wb-verdict-meta" class="muted small">—</p>
+              </div>
+            </div>
+
+            <dl class="wb-stats">
+              <div>
+                <dt data-i18n="wb_score">Trust Score</dt>
+                <dd id="wb-score">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="wb_tokens">Tokens / Turn</dt>
+                <dd id="wb-tokens">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="wb_cost_bal">Est. $/mo (Balanced)</dt>
+                <dd id="wb-cost-bal">—</dd>
+              </div>
+              <div>
+                <dt data-i18n="wb_cost_pro">Est. $/mo (Frontier)</dt>
+                <dd id="wb-cost-pro">—</dd>
+              </div>
+            </dl>
+
+            <div id="diet-banner" class="diet-banner" hidden></div>
+
+            <div class="findings-wrap">
+              <h4 data-i18n="wb_findings">Security &amp; Hygiene Findings</h4>
+              <ul id="wb-findings-list" class="findings-list"></ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE PILLARS (CLI + CHROME EXTENSION + CI) -->
+    <section id="features" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="feat_eyebrow">ONE ENGINE, FOUR SURFACES</p>
+          <h2 data-i18n="feat_title">Built for engineers running multiple AI coding agents</h2>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="card pillar">
+            <span class="pillar-num mono">01 / SECURITY</span>
+            <h3 data-i18n="p1_title">Catch LeaderboardCoup &amp; invisible Unicode</h3>
+            <p data-i18n="p1_desc">Detects pipe-to-shell payloads, zero-width &amp; Bidi smuggling, credential path reads (~/.ssh, ~/.aws), outbound webhooks, base64 obfuscation, and hidden HTML comment instructions before your agent reads them.</p>
+          </article>
+
+          <article class="card pillar">
+            <span class="pillar-num mono">02 / CROSS-AGENT SYNC</span>
+            <h3 data-i18n="p2_title">Write once, sync to 6 agents in 1 second</h3>
+            <p data-i18n="p2_desc">Maintain one canonical <code>.agents/skills/</code> source and compile cleanly to Antigravity, Claude Code, Cursor (<code>.mdc</code>), OpenAI Codex (<code>AGENTS.md</code>), Windsurf, and GitHub Copilot with zero drift.</p>
+          </article>
+
+          <article class="card pillar">
+            <span class="pillar-num mono">03 / CHROME EXTENSION</span>
+            <h3 data-i18n="p3_title">Live Trust Badge right on GitHub</h3>
+            <p data-i18n="p3_desc">Our Manifest V3 Chrome Extension inspects <code>SKILL.md</code> files on GitHub, skills.sh, Agensi, and MCP Market in real time, shows monthly token burn, and strips hidden characters on Safe Copy.</p>
+          </article>
+
+          <article class="card pillar">
+            <span class="pillar-num mono">04 / MARKETPLACE PACKAGER</span>
+            <h3 data-i18n="p4_title">Package &amp; ship your own skills</h3>
+            <p data-i18n="p4_desc">Run <code>skillanvil pack</code> to validate Grade-A compliance, generate SHA-256 checksums, and output clean ZIP bundles ready for Polar.sh, Gumroad, SkillHQ, Agensi, and MCP Market.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- THE 8 PRO SKILLS VAULT -->
+    <section id="vault" class="section surface-alt">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="vault_eyebrow">PRODUCTION-READY PRO SKILL VAULT</p>
+          <h2 data-i18n="vault_title">8 Grade-A (100/100) Production Skills with Executable Scripts</h2>
+          <p class="section-sub" data-i18n="vault_sub">Every Pro skill bundles a lean progressive-disclosure <code>SKILL.md</code>, a verified domain reference rubric, and a zero-dependency Node.js audit script. Click any skill to inspect its exact contents.</p>
+        </div>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section id="pricing" class="section">
+      <div class="shell">
+        <div class="section-head">
+          <p class="eyebrow" data-i18n="price_eyebrow">SIMPLE ONE-TIME PRICING — ZERO SUBSCRIPTION FATIGUE</p>
+          <h2 data-i18n="price_title">Start free. Upgrade once when you want the full Vault.</h2>
+        </div>
+
+        <div class="pricing-grid">
+          <article class="card price-card">
+            <div class="price-head">
+              <h3 data-i18n="tier1_name">Open-Core CLI &amp; Extension</h3>
+              <p class="price-tag">$0 <span class="muted small" data-i18n="forever">forever</span></p>
+            </div>
+            <p class="muted" data-i18n="tier1_desc">MIT-licensed CLI, GitHub Action, and free Chrome Extension inspector.</p>
+            <ul class="check-list">
+              <li data-i18n="t1_f1">All 28 security, spec &amp; token-diet rules</li>
+              <li data-i18n="t1_f2">6-agent sync compiler (Antigravity, Claude, Cursor, Codex, Windsurf, Copilot)</li>
+              <li data-i18n="t1_f3">GitHub Action with SARIF 2.1.0 Code Scanning</li>
+              <li data-i18n="t1_f4">Chrome Extension live scanner + Safe Copy</li>
+            </ul>
+            <a href="https://github.com/TheGhost-s/skillanvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="t1_cta">Clone on GitHub</a>
+          </article>
+
+          <article class="card price-card featured">
+            <div class="price-head">
+              <span class="recommended-tag" data-i18n="most_popular">MOST POPULAR</span>
+              <h3 data-i18n="tier2_name">Indie Builder Pro Vault</h3>
+              <p class="price-tag">$19 <span class="muted small" data-i18n="onetime">one-time</span></p>
+            </div>
+            <p class="muted" data-i18n="tier2_desc">All 8 battle-tested Pro Skills + scripts + Pro Chrome Extension license.</p>
+            <ul class="check-list">
+              <li data-i18n="t2_f1">All 8 Grade-A Pro Skills (24 files: SKILL.md + references + scripts)</li>
+              <li data-i18n="t2_f2">Includes MCP Server Security &amp; Tool-Poisoning Auditor</li>
+              <li data-i18n="t2_f3">Postgres Migrations, Stripe/Polar Billing, STRIDE API &amp; Context Diet</li>
+              <li data-i18n="t2_f4">Pro Chrome Extension License Key + lifetime v1.x updates</li>
+            </ul>
+            <a href="#pricing" class="btn btn-primary" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="t2_cta">Get Pro Vault ($19)</a>
+          </article>
+
+          <article class="card price-card">
+            <div class="price-head">
+              <h3 data-i18n="tier3_name">Team &amp; Agency License</h3>
+              <p class="price-tag">$129 <span class="muted small" data-i18n="onetime">one-time</span></p>
+            </div>
+            <p class="muted" data-i18n="tier3_desc">For engineering teams &amp; dev agencies shipping AI-built software.</p>
+            <ul class="check-list">
+              <li data-i18n="t3_f1">Everything in Indie Pro Vault for up to 15 seats</li>
+              <li data-i18n="t3_f2">Commercial rights to deploy across all client repositories &amp; CI pipelines</li>
+              <li data-i18n="t3_f3">Strict CI/CD policy pack &amp; custom rule templates</li>
+              <li data-i18n="t3_f4">Priority GitHub issues &amp; private release zip archive</li>
+            </ul>
+            <a href="#pricing" class="btn btn-secondary" data-checkout="teamLicense" target="_blank" rel="noopener noreferrer" data-i18n="t3_cta">Get Team License ($129)</a>
+          </article>
+        </div>
+
+        <aside class="creator-callout card">
+          <div class="callout-copy">
+            <p class="eyebrow" data-i18n="callout_eyebrow">NEED JUST ONE WORKFLOW?</p>
+            <h3 data-i18n="callout_title">Grab any individual Pro Skill standalone — or save over 80% with the $19 Vault.</h3>
+            <p class="muted" data-i18n="callout_desc">Every Pro Skill is also available individually ($12–$19) with its full reference rubric and zero-dependency audit script, delivered as a SHA-256 verified ZIP archive.</p>
+          </div>
+          <a href="#pricing" class="btn btn-primary callout-cta" data-checkout="singleSkill" target="_blank" rel="noopener noreferrer" data-i18n="callout_cta">Buy Individual Skill ($15)</a>
+        </aside>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section surface-alt">
+      <div class="shell faq-shell">
+        <div class="section-head">
+          <p class="eyebrow">FAQ</p>
+          <h2 data-i18n="faq_title">Common questions</h2>
+        </div>
+
+        <section aria-label="Frequently asked questions" class="faq-list">
+          <details name="faq" open>
+            <summary data-i18n="faq1_q">Which AI coding agents are supported?</summary>
+            <p data-i18n="faq1_a">All 8 Pro Skills and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.</p>
+          </details>
+          <details name="faq">
+            <summary data-i18n="faq2_q">Does the live scanner or Chrome Extension upload my code?</summary>
+            <p data-i18n="faq2_a">Never. Both the web scanner on this page and the Chrome Extension run 100% locally inside your browser with zero external telemetry or API calls. Read our full Privacy Policy anytime.</p>
+          </details>
+          <details name="faq">
+            <summary data-i18n="faq3_q">How are the Pro Skills delivered after purchase?</summary>
+            <p data-i18n="faq3_a">Immediately after checkout, you receive a SHA-256 verified ZIP archive containing all 8 skill folders (SKILL.md + references + executable scripts) plus your Pro Extension license key.</p>
+          </details>
+          <details name="faq">
+            <summary data-i18n="faq4_q">Can I buy a single skill instead of the full bundle?</summary>
+            <p data-i18n="faq4_a">Yes — individual skills retail from $12 to $19 each. The $19 Pro Vault unlocks all 8 skills plus the Pro Chrome Extension license and saves over 80%.</p>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="shell footer-inner">
+      <div>
+        <strong>SkillAnvil</strong> — <span class="muted" data-i18n="footer_tag">Forged by AL | Sharif (@TheGhost-s). Open-core MIT CLI + Commercial Pro Skill Vault.</span>
+      </div>
+      <nav aria-label="Footer">
+        <ul>
+          <li><a href="https://github.com/TheGhost-s/skillanvil" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+          <li><a href="#workbench" data-i18n="nav_workbench">Live Scanner</a></li>
+        </ul>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- NATIVE MODAL DIALOG FOR SKILL PREVIEW -->
+  <dialog id="skill-dialog" class="skill-dialog" closedby="any" aria-labelledby="dialog-title">
+    <div class="dialog-inner">
+      <div class="dialog-header">
+        <div class="dialog-title-wrap">
+          <p id="dialog-eyebrow" class="eyebrow mono">PRO SKILL PREVIEW</p>
+          <h1 id="dialog-title">Skill Name</h1>
+        </div>
+        <form method="dialog">
+          <button type="submit" value="close" class="icon-close-btn" aria-label="Close preview" autofocus>×</button>
+        </form>
+      </div>
+      <div id="dialog-body" class="dialog-body"></div>
+      <form method="dialog" class="dialog-footer">
+        <button type="submit" value="close" class="btn btn-secondary" data-i18n="close_btn">Close</button>
+        <a id="dialog-cta" href="#pricing" class="btn btn-primary" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock in Pro Vault ($19)</a>
+      </form>
+    </div>
+  </dialog>
+
+  <script src="app.js"></script>
+</body>
+</html>
