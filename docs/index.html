@@ -1,406 +1,634 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const saved = localStorage.getItem('skillanvil-color-scheme');
-      if (saved === 'light' || saved === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = saved;
-      }
-    } catch {}
-  </script>
-  <title>SkillAnvil — Audit, Compress &amp; Sync AI Agent Skills (SKILL.md)</title>
-  <meta name="description" content="Zero-dependency CLI, Manifest V3 Chrome Extension, and 8 production-grade SKILL.md kits for Antigravity, Claude Code, Cursor, and Codex. Audit supply-chain threats, cut context tokens by 50%, and sync everywhere.">
-  <meta property="og:title" content="SkillAnvil — The Forge for Production AI Agent Skills">
-  <meta property="og:description" content="Audit SKILL.md files for prompt injection &amp; token bloat, sync across 6 coding agents, and ship faster with 8 verified Pro Skills including MCP Security &amp; Postgres Zero-Downtime.">
-  <meta property="og:image" content="https://theghost-s.github.io/skillanvil/assets/og-card.png">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>SkillAnvil — The Verified AI Agent Skills Directory &amp; Security Auditor</title>
+  <meta name="description" content="Discover, audit, compress, and sync Grade-A AI Agent Skills (SKILL.md) across Antigravity, Claude Code, Cursor, Codex, Windsurf, and Copilot. Free local scanner + $19 Pro Vault.">
+  <meta property="og:title" content="SkillAnvil — The Verified Agent Skills Vault">
+  <meta property="og:description" content="Audit any SKILL.md locally in your browser, sync across 6 AI coding agents in one command, or deploy 8 Grade-A (100/100) audited Pro Skills with executable scripts.">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://theghost-s.github.io/skillanvil/">
+  <meta property="og:image" content="https://theghost-s.github.io/skillanvil/assets/og-card.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SkillAnvil — The Verified Agent Skills Vault">
+  <meta name="twitter:description" content="Zero-dependency SKILL.md security scanner, token compressor, 6-agent sync compiler, and 8 audited Pro Skills ($19).">
+  <meta name="twitter:image" content="https://theghost-s.github.io/skillanvil/assets/og-card.png">
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <script>
+    // Sync user color-scheme preference before first paint (defaults to stark dark)
+    (function () {
+      try {
+        var saved = localStorage.getItem('skillanvil_theme');
+        var mode = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', mode);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
-  <a href="#main-content" class="skip-link visually-hidden" data-i18n="skip_main">Skip to main content</a>
+  <a class="skip-link" href="#main-content" data-i18n="skip_main">Skip to main content</a>
 
+  <!-- TOP INVERTED ANNOUNCEMENT STRIP (skills.sh signature pattern) -->
+  <div class="announce-bar" role="region" aria-label="Announcement">
+    <div class="shell announce-inner">
+      <svg class="announce-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        <path d="m9 12 2 2 4-4"/>
+      </svg>
+      <p class="announce-text">
+        <bdi><strong data-i18n="announce_strong">SkillAnvil Pro Vault</strong></bdi>
+        <span class="announce-sep" aria-hidden="true">—</span>
+        <bdi data-i18n="announce_copy">8 Grade-A (100/100) audited skills + executable scripts for $19 one-time.</bdi>
+        <a href="#pricing" class="announce-link" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="announce_cta">Get Pro Vault</a>
+      </p>
+    </div>
+  </div>
+
+  <!-- STICKY MINIMALIST HEADER -->
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="#top" class="brand-link">
-        <img src="assets/icon-128.png" alt="SkillAnvil mark" width="32" height="32">
+      <a href="#top" class="brand" aria-label="SkillAnvil Home">
+        <svg class="brand-mark" width="28" height="20" viewBox="0 0 36 24" fill="currentColor" aria-hidden="true">
+          <!-- Custom Geometric Anvil-A Brand Mark -->
+          <polygon points="1,4 9,4 8,9 4,9"/>
+          <polygon points="11,2 35,2 33,6 10,6"/>
+          <polygon points="27,7 34,7 30,11 26,11"/>
+          <polygon points="9,7 15,7 12,15 10,12 9,12"/>
+          <polygon points="21,7 26,7 26,12 24,12 23,15"/>
+          <path d="M16.2 7h3.6l6.7 13h2.5v2.5h-6.6V20h-1.6l-1.5-3.2h-5.6L12.2 20h-1.6v2.5H4V20h2.5L13.2 7h3zm1.8 4.4-2 4.1h4l-2-4.1z"/>
+          <polygon points="13.5,18.4 22.5,18.4 24,22.5 21,22.5 19.8,20.5 16.2,20.5 15,22.5 12,22.5"/>
+        </svg>
+        <span class="brand-slash" aria-hidden="true">/</span>
         <span class="brand-name">SkillAnvil</span>
       </a>
 
-      <nav aria-label="Primary" class="primary-nav">
+      <nav class="primary-nav" aria-label="Primary">
         <ul>
-          <li><a href="#workbench" data-i18n="nav_workbench">Live Scanner</a></li>
-          <li><a href="#features" data-i18n="nav_features">CLI &amp; Extension</a></li>
-          <li><a href="#vault" data-i18n="nav_vault">8 Pro Skills</a></li>
-          <li><a href="#pricing" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#directory" data-i18n="nav_directory">Directory</a></li>
+          <li><a href="#audits" data-i18n="nav_audits">Audits</a></li>
+          <li><a href="#pricing" data-i18n="nav_pricing">Pro Vault</a></li>
+          <li><a href="#faq" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="https://github.com/TheGhost-s/skillanvil" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
 
-      <div class="header-controls">
-        <button id="lang-toggle" type="button" class="control-btn" aria-label="Switch language to Arabic">
-          العربية
-        </button>
-        <button id="theme-toggle" type="button" class="control-btn" aria-label="Toggle color theme">
-          <span class="theme-label-dark" data-i18n="theme_dark">Dark</span>
-          <span class="theme-label-light" data-i18n="theme_light">Light</span>
-        </button>
-        <a href="#pricing" class="btn btn-primary btn-sm header-cta" data-i18n="nav_cta">Get Pro Vault</a>
-        <button
-          id="drawer-open"
-          type="button"
-          class="control-btn menu-trigger"
-          aria-label="Open navigation menu"
-          aria-expanded="false"
-          aria-controls="nav-drawer"
-        >
-          <svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
+      <div class="header-actions">
+        <button id="lang-toggle" type="button" class="util-btn" aria-label="Switch language to Arabic">العربية</button>
+        <button id="theme-toggle" type="button" class="util-btn icon-only-sm" aria-label="Switch to light mode">
+          <svg class="theme-icon-sun" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M4.93 4.93l1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/>
           </svg>
-          <span class="menu-trigger-text" data-i18n="nav_menu">Menu</span>
+          <span class="theme-label" data-i18n="theme_light">Light</span>
+        </button>
+        <a href="#pricing" class="btn btn-primary btn-sm header-cta" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="nav_cta">Get Pro ($19)</a>
+        <button id="drawer-open" type="button" class="util-btn drawer-trigger" aria-haspopup="dialog" aria-controls="nav-drawer" aria-expanded="false" aria-label="Open navigation menu">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="6" x2="21" y2="6"/>
+            <line x1="3" y1="12" x2="21" y2="12"/>
+            <line x1="3" y1="18" x2="21" y2="18"/>
+          </svg>
         </button>
       </div>
     </div>
   </header>
 
-  <!-- MOBILE & TABLET NAVIGATION DRAWER (Native Modal Dialog) -->
-  <dialog id="nav-drawer" class="nav-drawer" aria-labelledby="drawer-title">
-    <div class="drawer-sheet">
+  <!-- MOBILE / TABLET NATIVE MODAL NAVIGATION DRAWER -->
+  <dialog id="nav-drawer" class="nav-drawer" closedby="any" aria-label="Site navigation">
+    <div class="drawer-inner">
       <div class="drawer-head">
-        <a href="#top" class="brand-link drawer-nav-link">
-          <img src="assets/icon-128.png" alt="SkillAnvil mark" width="28" height="28">
-          <span id="drawer-title" class="brand-name">SkillAnvil</span>
+        <a href="#top" class="brand drawer-brand-link" aria-label="SkillAnvil Home">
+          <svg class="brand-mark" width="24" height="18" viewBox="0 0 36 24" fill="currentColor" aria-hidden="true">
+            <polygon points="1,4 9,4 8,9 4,9"/>
+            <polygon points="11,2 35,2 33,6 10,6"/>
+            <polygon points="27,7 34,7 30,11 26,11"/>
+            <polygon points="9,7 15,7 12,15 10,12 9,12"/>
+            <polygon points="21,7 26,7 26,12 24,12 23,15"/>
+            <path d="M16.2 7h3.6l6.7 13h2.5v2.5h-6.6V20h-1.6l-1.5-3.2h-5.6L12.2 20h-1.6v2.5H4V20h2.5L13.2 7h3zm1.8 4.4-2 4.1h4l-2-4.1z"/>
+            <polygon points="13.5,18.4 22.5,18.4 24,22.5 21,22.5 19.8,20.5 16.2,20.5 15,22.5 12,22.5"/>
+          </svg>
+          <span class="brand-slash" aria-hidden="true">/</span>
+          <span class="brand-name">SkillAnvil</span>
         </a>
-        <button id="drawer-close" type="button" class="icon-close-btn" aria-label="Close navigation menu" autofocus>×</button>
+        <button id="drawer-close" type="button" class="icon-close-btn" aria-label="Close navigation menu">×</button>
       </div>
 
-      <nav aria-label="Mobile" class="drawer-nav">
+      <nav class="drawer-nav" aria-label="Mobile navigation">
         <ul>
-          <li><a href="#workbench" class="drawer-nav-link" data-i18n="nav_workbench">Live Scanner</a></li>
-          <li><a href="#features" class="drawer-nav-link" data-i18n="nav_features">CLI &amp; Extension</a></li>
-          <li><a href="#vault" class="drawer-nav-link" data-i18n="nav_vault">8 Pro Skills</a></li>
-          <li><a href="#pricing" class="drawer-nav-link" data-i18n="nav_pricing">Pricing</a></li>
+          <li><a href="#directory" class="drawer-nav-link" data-i18n="nav_directory">Directory</a></li>
+          <li><a href="#audits" class="drawer-nav-link" data-i18n="nav_audits">Audits</a></li>
+          <li><a href="#pricing" class="drawer-nav-link" data-i18n="nav_pricing">Pro Vault</a></li>
           <li><a href="#faq" class="drawer-nav-link" data-i18n="nav_faq">FAQ</a></li>
+          <li><a href="https://github.com/TheGhost-s/skillanvil" class="drawer-nav-link" target="_blank" rel="noopener noreferrer">GitHub</a></li>
         </ul>
       </nav>
 
       <div class="drawer-foot">
-        <a href="#pricing" class="btn btn-primary drawer-cta" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock in Pro Vault ($19)</a>
+        <a href="#pricing" class="btn btn-primary drawer-cta" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock Pro Vault ($19)</a>
         <a href="https://github.com/TheGhost-s/skillanvil" class="btn btn-secondary drawer-cta" target="_blank" rel="noopener noreferrer" data-i18n="t1_cta">Clone on GitHub</a>
       </div>
     </div>
   </dialog>
 
   <main id="main-content">
-    <!-- HERO -->
+    <!-- HERO (Exact skills.sh 2-row asymmetric layout) -->
     <section id="top" class="hero">
-      <div class="shell hero-grid">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i18n="hero_eyebrow">OPEN-CORE CLI • CHROME EXTENSION • 8 VERIFIED PRO SKILLS</p>
-          <h1 data-i18n="hero_title">Forge safer, leaner AI agent skills that actually ship.</h1>
-          <p class="hero-lead" data-i18n="hero_lead">
-            Audit any <code>SKILL.md</code> for supply-chain prompt injections and hidden Unicode, trim 40–65% of wasted context tokens, sync once across Antigravity, Claude Code, Cursor &amp; Codex, or drop in 8 production-tested Pro Skills built to pay for themselves on day one.
-          </p>
-
-          <div class="hero-actions">
-            <a href="#workbench" class="btn btn-primary" data-i18n="hero_btn_scan">Try Live Scanner Free</a>
-            <a href="#vault" class="btn btn-secondary" data-i18n="hero_btn_vault">Explore 8 Pro Skills ($19)</a>
+      <div class="shell">
+        <div class="hero-top">
+          <div class="hero-mark-col">
+            <h1 class="visually-hidden">SkillAnvil — The Verified Agent Skills Vault</h1>
+            <!-- Custom Connected Pixel-Block Geometric Wordmark (always LTR, crisp vector at all sizes) -->
+            <div class="pixel-wordmark-wrap" dir="ltr" aria-hidden="true">
+              <svg id="hero-pixel-svg" class="pixel-wordmark" viewBox="0 0 492 60" role="img" aria-label="SKILLANVIL">
+                <g class="pixel-shadow" transform="translate(3, 3)"></g>
+                <g class="pixel-front"></g>
+              </svg>
+            </div>
+            <p class="hero-tagline mono" data-i18n="hero_tagline">THE VERIFIED AGENT SKILLS VAULT</p>
           </div>
 
-          <figure class="cli-snippet">
-            <figcaption id="cli-caption" class="visually-hidden">Install and run SkillAnvil CLI</figcaption>
-            <pre role="region" aria-labelledby="cli-caption" tabindex="0"><code>npx skillanvil audit ./skills --strict &amp;&amp; npx skillanvil sync ./skills</code></pre>
-            <button id="copy-cli-btn" type="button" class="copy-inline-btn" data-i18n="copy_cmd">Copy</button>
-          </figure>
-
-          <dl class="hero-proof">
-            <div>
-              <dt data-i18n="stat_rules_label">Deterministic Rules</dt>
-              <dd>28</dd>
-            </div>
-            <div>
-              <dt data-i18n="stat_agents_label">Synced Agents</dt>
-              <dd>6</dd>
-            </div>
-            <div>
-              <dt data-i18n="stat_deps_label">Runtime Dependencies</dt>
-              <dd>0</dd>
-            </div>
-            <div>
-              <dt data-i18n="stat_grade_label">Pro Vault Audit Score</dt>
-              <dd>100/100</dd>
-            </div>
-          </dl>
+          <div class="hero-desc-col">
+            <p class="hero-lead" data-i18n="hero_lead">
+              Skills are reusable capabilities for AI coding agents. Audit any <code>SKILL.md</code> locally, sync across 6 agents with one command, or deploy 8 Grade-A verified production skills.
+            </p>
+          </div>
         </div>
 
-        <figure class="hero-media">
-          <img
-            src="assets/hero-forge.jpg"
-            alt="Precision matte-black machined aluminum anvil resting on travertine stone beside a brushed brass calibration ruler"
-            width="1344"
-            height="756"
-            fetchpriority="high"
-          >
-          <figcaption data-i18n="hero_caption">Zero-dependency static analysis + cross-agent compiler + Chrome Web Store inspector.</figcaption>
-        </figure>
+        <div class="hero-bottom">
+          <!-- TRY IT NOW: Animated Cycling CLI Command Bar -->
+          <div class="hero-cli-col">
+            <div class="kicker-row">
+              <span class="kicker mono" data-i18n="try_now">TRY IT NOW</span>
+              <button id="cli-cycle-toggle" type="button" class="micro-control mono" aria-label="Pause command cycling" data-i18n="pause_btn">Pause</button>
+            </div>
+            <div class="terminal-box" dir="ltr">
+              <span class="term-prompt" aria-hidden="true">$</span>
+              <code id="hero-cli-code" class="term-code">npx skillanvil audit ./skills --strict</code>
+              <button id="copy-cli-btn" type="button" class="term-copy-btn" aria-label="Copy CLI command">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+                <span id="copy-cli-status" class="visually-hidden">Copy</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- AVAILABLE FOR THESE AGENTS: Monochrome Agent Strip -->
+          <div class="hero-agents-col">
+            <div class="kicker-row">
+              <span class="kicker mono" data-i18n="available_agents">AVAILABLE FOR THESE AGENTS</span>
+            </div>
+            <ul class="agent-strip" aria-label="Compatible AI coding agents" dir="ltr">
+              <li class="agent-item" title="Google Antigravity (.agents/skills)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <path d="M12 2L14.8 9.2L22 12L14.8 14.8L12 22L9.2 14.8L2 12L9.2 9.2L12 2Z"/>
+                </svg>
+                <span class="agent-name mono">Antigravity</span>
+              </li>
+              <li class="agent-item" title="Claude Code (.claude/skills)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                  <path d="M12 3v18M3 12h18M5.6 5.6l12.8 12.8M18.4 5.6L5.6 18.4"/>
+                </svg>
+                <span class="agent-name mono">Claude</span>
+              </li>
+              <li class="agent-item" title="Cursor (.cursor/rules/*.mdc)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true">
+                  <polygon points="12 2 21 7 21 17 12 22 3 17 3 7"/>
+                  <polyline points="3 7 12 12 21 7"/>
+                  <line x1="12" y1="22" x2="12" y2="12"/>
+                </svg>
+                <span class="agent-name mono">Cursor</span>
+              </li>
+              <li class="agent-item" title="OpenAI Codex (AGENTS.md)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                  <circle cx="12" cy="12" r="9"/>
+                  <circle cx="12" cy="12" r="3.5"/>
+                  <path d="M12 3v5.5M12 15.5V21M3 12h5.5M15.5 12H21"/>
+                </svg>
+                <span class="agent-name mono">Codex</span>
+              </li>
+              <li class="agent-item" title="Windsurf (.windsurf/rules)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M3 7l4.5 10L12 9l4.5 8L21 7"/>
+                </svg>
+                <span class="agent-name mono">Windsurf</span>
+              </li>
+              <li class="agent-item" title="GitHub Copilot (.github/copilot-instructions.md)">
+                <svg class="agent-glyph" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="3" y="8" width="18" height="11" rx="4"/>
+                  <circle cx="9" cy="13.5" r="1.4" fill="currentColor" stroke="none"/>
+                  <circle cx="15" cy="13.5" r="1.4" fill="currentColor" stroke="none"/>
+                  <path d="M8 8V6a4 4 0 0 1 8 0v2"/>
+                </svg>
+                <span class="agent-name mono">Copilot</span>
+              </li>
+            </ul>
+          </div>
+        </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE IN-BROWSER WORKBENCH -->
-    <section id="workbench" class="section surface-alt">
+    <!-- VERIFIED SKILLS DIRECTORY / LEADERBOARD (Exact skills.sh table pattern) -->
+    <section id="directory" class="section">
       <div class="shell">
-        <div class="section-head">
-          <p class="eyebrow" data-i18n="wb_eyebrow">LIVE IN-BROWSER ENGINE — 100% CLIENT-SIDE</p>
-          <h2 data-i18n="wb_title">Audit &amp; compress any SKILL.md right now</h2>
-          <p class="section-sub" data-i18n="wb_sub">Nothing leaves your browser. Test a Dec-2026 supply-chain trap, a bloated skill burning $18/mo, or paste your own file.</p>
+        <div class="dir-head">
+          <p class="kicker mono" data-i18n="dir_kicker">VERIFIED SKILLS DIRECTORY</p>
         </div>
 
-        <div class="preset-bar" role="group" aria-label="Sample skills">
-          <button type="button" class="preset-btn active" data-preset="malicious" data-i18n="preset_malicious">1. Malicious Infostealer Trap</button>
-          <button type="button" class="preset-btn" data-preset="bloated" data-i18n="preset_bloated">2. Bloated Token-Burn Skill</button>
-          <button type="button" class="preset-btn" data-preset="pro" data-i18n="preset_pro">3. Grade-A MCP Security Pro Skill</button>
+        <!-- Minimalist bottom-border-only search bar with / shortcut -->
+        <div class="search-field">
+          <svg class="search-icon" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <label for="skills-search-input" class="visually-hidden" data-i18n="search_label">Search verified skills</label>
+          <input id="skills-search-input" type="search" class="search-input mono" placeholder="Search verified skills, scripts, topics..." autocomplete="off" spellcheck="false">
+          <kbd class="search-kbd mono" aria-hidden="true">/</kbd>
+        </div>
+
+        <!-- Single-row scrollable filter tabs (Modern Web Guidance tablist pattern) -->
+        <div class="dir-tabs-bar">
+          <div id="dir-tablist" class="dir-tablist scroller" role="tablist" aria-label="Filter skills by category">
+            <button type="button" role="tab" class="dir-tab mono" data-filter="all" aria-selected="true" data-i18n="tab_all">All Skills (9)</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="pro" aria-selected="false" data-i18n="tab_pro">Pro Vault ($19)</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="free" aria-selected="false" data-i18n="tab_free">Open Source (MIT)</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="security" aria-selected="false" data-i18n="tab_security">Security</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="backend" aria-selected="false" data-i18n="tab_backend">Backend &amp; Billing</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="growth" aria-selected="false" data-i18n="tab_growth">Quality &amp; Growth</button>
+          </div>
+          <p id="dir-count-label" class="dir-count mono" aria-live="polite">Verified Grade-A (9)</p>
+        </div>
+
+        <!-- Directory Leaderboard Grid -->
+        <div class="leaderboard" role="region" aria-label="Verified skills leaderboard">
+          <div class="lb-header mono" aria-hidden="true">
+            <span class="col-rank">#</span>
+            <span class="col-skill" data-i18n="col_skill">SKILL</span>
+            <span class="col-budget" data-i18n="col_budget">TOKEN DIET</span>
+            <span class="col-audit" data-i18n="col_audit">AUDIT</span>
+            <span class="col-tier" data-i18n="col_tier">ACCESS</span>
+          </div>
+
+          <ol id="leaderboard-list" class="lb-list"></ol>
+
+          <p id="leaderboard-empty" class="lb-empty mono" hidden data-i18n="dir_empty">No matching skills found. Try clearing your search query.</p>
+
+          <!-- skills.sh-style cluster footer action row -->
+          <a href="#pricing" class="lb-bundle-row mono" data-checkout="indiePro" target="_blank" rel="noopener noreferrer">
+            <span class="lb-bundle-text" data-i18n="bundle_row">+ Unlock all 8 Pro Vault skills + executable scripts + Chrome Extension license ($19 one-time)</span>
+            <span class="lb-bundle-arrow" aria-hidden="true">→</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- LIVE SECURITY AUDITS & CONTEXT DIET WORKBENCH -->
+    <section id="audits" class="section section-ruled">
+      <div class="shell">
+        <div class="section-head">
+          <p class="kicker mono" data-i18n="wb_eyebrow">LIVE SECURITY AUDITS — 100% LOCAL IN BROWSER</p>
+          <h2 data-i18n="wb_title">Audit and compress any SKILL.md before your agent reads it</h2>
+          <p class="section-sub" data-i18n="wb_sub">Zero uploads. Runs 28 deterministic supply-chain, hidden Unicode, prompt-injection, and token-diet checks locally in your browser.</p>
+        </div>
+
+        <div class="preset-bar scroller" role="tablist" aria-label="Sample skill presets">
+          <button type="button" role="tab" class="preset-tab mono" data-preset="malicious" aria-selected="true" data-i18n="preset_malicious">1. Malicious Trap (FAIL)</button>
+          <button type="button" role="tab" class="preset-tab mono" data-preset="bloated" aria-selected="false" data-i18n="preset_bloated">2. Bloated Context (WARN)</button>
+          <button type="button" role="tab" class="preset-tab mono" data-preset="pro" aria-selected="false" data-i18n="preset_pro">3. MCP Hardening Pro (PASS)</button>
         </div>
 
         <div class="workbench-grid">
-          <div class="wb-editor card">
-            <div class="card-bar">
-              <label for="skill-editor" class="field-title" data-i18n="wb_input_label">SKILL.md / AGENTS.md Input</label>
-              <span id="editor-lines" class="mono muted">0 lines</span>
+          <div class="panel editor-panel">
+            <div class="panel-bar">
+              <label for="skill-input" class="panel-label mono" data-i18n="wb_input_label">SKILL.md / AGENTS.md</label>
+              <span class="panel-meta mono" id="char-count">0 chars</span>
             </div>
-            <textarea id="skill-editor" rows="15" spellcheck="false" aria-describedby="wb-hint"></textarea>
-            <p id="wb-hint" class="muted small" data-i18n="wb_hint">Live deterministic audit runs locally as you type or switch presets.</p>
-            <div class="wb-actions">
-              <button id="compress-btn" type="button" class="btn btn-primary" data-i18n="wb_btn_compress">Run Context Diet &amp; Sanitize</button>
-              <button id="copy-clean-btn" type="button" class="btn btn-secondary" data-i18n="wb_btn_copy">Copy Clean SKILL.md</button>
+            <textarea id="skill-input" spellcheck="false" rows="15" aria-describedby="editor-hint"></textarea>
+            <p id="editor-hint" class="visually-hidden" data-i18n="wb_hint">Deterministic security and token-cost analysis runs live locally as you type.</p>
+            <div class="editor-actions">
+              <button id="compress-btn" type="button" class="btn btn-primary btn-sm" data-i18n="wb_btn_compress">Run Context Diet</button>
+              <button id="copy-clean-btn" type="button" class="btn btn-secondary btn-sm" data-i18n="wb_btn_copy">Copy Clean SKILL.md</button>
             </div>
+            <div id="compress-banner" class="compress-banner mono" hidden aria-live="polite"></div>
           </div>
 
-          <div class="wb-results card" aria-live="polite">
-            <div class="verdict-banner">
-              <div id="wb-grade" class="grade-chip">—</div>
-              <div class="verdict-copy">
-                <h3 id="wb-verdict-title">Ready</h3>
-                <p id="wb-verdict-meta" class="muted small">—</p>
-              </div>
+          <div class="panel report-panel" aria-live="polite">
+            <div class="panel-bar">
+              <span class="panel-label mono" data-i18n="wb_audit_title">SECURITY AUDIT REPORT</span>
+              <span id="verdict-pill" class="audit-pill mono">PASS</span>
             </div>
 
-            <dl class="wb-stats">
-              <div>
-                <dt data-i18n="wb_score">Trust Score</dt>
-                <dd id="wb-score">—</dd>
+            <dl class="metric-strip">
+              <div class="metric-cell">
+                <dt class="mono" data-i18n="wb_score">SCORE</dt>
+                <dd id="score-readout" class="metric-val mono">—</dd>
               </div>
-              <div>
-                <dt data-i18n="wb_tokens">Tokens / Turn</dt>
-                <dd id="wb-tokens">—</dd>
+              <div class="metric-cell">
+                <dt class="mono" data-i18n="wb_tokens">TOKENS / TURN</dt>
+                <dd id="tokens-readout" class="metric-val mono">—</dd>
               </div>
-              <div>
-                <dt data-i18n="wb_cost_bal">Est. $/mo (Balanced)</dt>
-                <dd id="wb-cost-bal">—</dd>
+              <div class="metric-cell">
+                <dt class="mono" data-i18n="wb_cost_bal">EST. COST / MO</dt>
+                <dd id="cost-bal-readout" class="metric-val mono">—</dd>
               </div>
-              <div>
-                <dt data-i18n="wb_cost_pro">Est. $/mo (Frontier)</dt>
-                <dd id="wb-cost-pro">—</dd>
+              <div class="metric-cell">
+                <dt class="mono" data-i18n="wb_cost_pro">FRONTIER / MO</dt>
+                <dd id="cost-pro-readout" class="metric-val mono">—</dd>
               </div>
             </dl>
 
-            <div id="diet-banner" class="diet-banner" hidden></div>
-
-            <div class="findings-wrap">
-              <h4 data-i18n="wb_findings">Security &amp; Hygiene Findings</h4>
-              <ul id="wb-findings-list" class="findings-list"></ul>
+            <div class="findings-head">
+              <span class="kicker mono" data-i18n="wb_findings">RULE CHECKS</span>
+              <span id="findings-count" class="mono muted-sm">0</span>
             </div>
+            <ul id="findings-list" class="findings-list"></ul>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- CORE PILLARS (CLI + CHROME EXTENSION + CI) -->
-    <section id="features" class="section">
+    <!-- PLATFORM CAPABILITIES (Minimalist 4-column hairline grid) -->
+    <section id="ecosystem" class="section section-ruled">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="feat_eyebrow">ONE ENGINE, FOUR SURFACES</p>
-          <h2 data-i18n="feat_title">Built for engineers running multiple AI coding agents</h2>
+          <p class="kicker mono" data-i18n="feat_eyebrow">OPEN-CORE ECOSYSTEM</p>
+          <h2 data-i18n="feat_title">One zero-dependency toolchain for the entire skill lifecycle</h2>
         </div>
 
         <div class="pillars-grid">
-          <article class="card pillar">
-            <span class="pillar-num mono">01 / SECURITY</span>
-            <h3 data-i18n="p1_title">Catch LeaderboardCoup &amp; invisible Unicode</h3>
-            <p data-i18n="p1_desc">Detects pipe-to-shell payloads, zero-width &amp; Bidi smuggling, credential path reads (~/.ssh, ~/.aws), outbound webhooks, base64 obfuscation, and hidden HTML comment instructions before your agent reads them.</p>
+          <article class="pillar">
+            <span class="pillar-idx mono">01</span>
+            <h3 data-i18n="p1_title">28-Rule Supply-Chain Gate</h3>
+            <p data-i18n="p1_desc">Catches <code>curl | sh</code> traps, invisible zero-width and Bidi characters, credential path reads, webhook exfiltration, and hidden HTML comment injections in CI and locally.</p>
           </article>
-
-          <article class="card pillar">
-            <span class="pillar-num mono">02 / CROSS-AGENT SYNC</span>
-            <h3 data-i18n="p2_title">Write once, sync to 6 agents in 1 second</h3>
-            <p data-i18n="p2_desc">Maintain one canonical <code>.agents/skills/</code> source and compile cleanly to Antigravity, Claude Code, Cursor (<code>.mdc</code>), OpenAI Codex (<code>AGENTS.md</code>), Windsurf, and GitHub Copilot with zero drift.</p>
+          <article class="pillar">
+            <span class="pillar-idx mono">02</span>
+            <h3 data-i18n="p2_title">6-Agent Sync Compiler</h3>
+            <p data-i18n="p2_desc">Author once in <code>.agents/skills/</code> and compile cleanly to Antigravity, Claude Code, Cursor <code>.mdc</code>, OpenAI Codex, Windsurf, and GitHub Copilot.</p>
           </article>
-
-          <article class="card pillar">
-            <span class="pillar-num mono">03 / CHROME EXTENSION</span>
-            <h3 data-i18n="p3_title">Live Trust Badge right on GitHub</h3>
-            <p data-i18n="p3_desc">Our Manifest V3 Chrome Extension inspects <code>SKILL.md</code> files on GitHub, skills.sh, Agensi, and MCP Market in real time, shows monthly token burn, and strips hidden characters on Safe Copy.</p>
+          <article class="pillar">
+            <span class="pillar-idx mono">03</span>
+            <h3 data-i18n="p3_title">Manifest V3 Chrome Extension</h3>
+            <p data-i18n="p3_desc">Overlays a live Trust Grade (A–F) and token cost badge on GitHub, skills.sh, and MCP Market with one-click Safe Copy that strips hidden Unicode automatically.</p>
           </article>
-
-          <article class="card pillar">
-            <span class="pillar-num mono">04 / MARKETPLACE PACKAGER</span>
-            <h3 data-i18n="p4_title">Package &amp; ship your own skills</h3>
-            <p data-i18n="p4_desc">Run <code>skillanvil pack</code> to validate Grade-A compliance, generate SHA-256 checksums, and output clean ZIP bundles ready for Polar.sh, Gumroad, SkillHQ, Agensi, and MCP Market.</p>
+          <article class="pillar">
+            <span class="pillar-idx mono">04</span>
+            <h3 data-i18n="p4_title">Deterministic ZIP Packager</h3>
+            <p data-i18n="p4_desc">Run <code>skillanvil pack</code> to enforce Grade-A compliance, generate SHA-256 checksums, and output distribution-ready ZIP archives for Gumroad, Polar, and teams.</p>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- THE 8 PRO SKILLS VAULT -->
-    <section id="vault" class="section surface-alt">
+    <!-- PRICING (Stark monochrome Vercel-style 3-column grid) -->
+    <section id="pricing" class="section section-ruled">
       <div class="shell">
         <div class="section-head">
-          <p class="eyebrow" data-i18n="vault_eyebrow">PRODUCTION-READY PRO SKILL VAULT</p>
-          <h2 data-i18n="vault_title">8 Grade-A (100/100) Production Skills with Executable Scripts</h2>
-          <p class="section-sub" data-i18n="vault_sub">Every Pro skill bundles a lean progressive-disclosure <code>SKILL.md</code>, a verified domain reference rubric, and a zero-dependency Node.js audit script. Click any skill to inspect its exact contents.</p>
-        </div>
-
-        <div id="skills-grid" class="skills-grid"></div>
-      </div>
-    </section>
-
-    <!-- PRICING -->
-    <section id="pricing" class="section">
-      <div class="shell">
-        <div class="section-head">
-          <p class="eyebrow" data-i18n="price_eyebrow">SIMPLE ONE-TIME PRICING — ZERO SUBSCRIPTION FATIGUE</p>
-          <h2 data-i18n="price_title">Start free. Upgrade once when you want the full Vault.</h2>
+          <p class="kicker mono" data-i18n="price_eyebrow">SIMPLE ONE-TIME PRICING — NO SUBSCRIPTIONS</p>
+          <h2 data-i18n="price_title">Free open-core tooling. Upgrade once for the full Pro Vault.</h2>
         </div>
 
         <div class="pricing-grid">
-          <article class="card price-card">
+          <article class="price-card">
             <div class="price-head">
+              <p class="tier-kicker mono" data-i18n="tier1_kicker">MIT OPEN SOURCE</p>
               <h3 data-i18n="tier1_name">Open-Core CLI &amp; Extension</h3>
-              <p class="price-tag">$0 <span class="muted small" data-i18n="forever">forever</span></p>
+              <p class="price-num mono">$0 <span class="price-term" data-i18n="forever">forever</span></p>
             </div>
-            <p class="muted" data-i18n="tier1_desc">MIT-licensed CLI, GitHub Action, and free Chrome Extension inspector.</p>
+            <p class="price-desc" data-i18n="tier1_desc">MIT-licensed CLI, GitHub Action, example skill, and free Chrome Extension inspector.</p>
             <ul class="check-list">
               <li data-i18n="t1_f1">All 28 security, spec &amp; token-diet rules</li>
               <li data-i18n="t1_f2">6-agent sync compiler (Antigravity, Claude, Cursor, Codex, Windsurf, Copilot)</li>
               <li data-i18n="t1_f3">GitHub Action with SARIF 2.1.0 Code Scanning</li>
               <li data-i18n="t1_f4">Chrome Extension live scanner + Safe Copy</li>
             </ul>
-            <a href="https://github.com/TheGhost-s/skillanvil" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" data-i18n="t1_cta">Clone on GitHub</a>
+            <a href="https://github.com/TheGhost-s/skillanvil" class="btn btn-secondary btn-full" target="_blank" rel="noopener noreferrer" data-i18n="t1_cta">Clone on GitHub</a>
           </article>
 
-          <article class="card price-card featured">
+          <article class="price-card featured">
             <div class="price-head">
-              <span class="recommended-tag" data-i18n="most_popular">MOST POPULAR</span>
+              <p class="tier-kicker mono" data-i18n="most_popular">MOST POPULAR · LAUNCH PRICE</p>
               <h3 data-i18n="tier2_name">Indie Builder Pro Vault</h3>
-              <p class="price-tag">$19 <span class="muted small" data-i18n="onetime">one-time</span></p>
+              <p class="price-num mono">$19 <span class="price-term" data-i18n="onetime">one-time</span></p>
             </div>
-            <p class="muted" data-i18n="tier2_desc">All 8 battle-tested Pro Skills + scripts + Pro Chrome Extension license.</p>
+            <p class="price-desc" data-i18n="tier2_desc">All 8 audited Grade-A Pro Skills + executable Node.js scripts + Pro Chrome Extension license.</p>
             <ul class="check-list">
               <li data-i18n="t2_f1">All 8 Grade-A Pro Skills (24 files: SKILL.md + references + scripts)</li>
-              <li data-i18n="t2_f2">Includes MCP Server Security &amp; Tool-Poisoning Auditor</li>
+              <li data-i18n="t2_f2">MCP Server Security &amp; Tool-Poisoning Auditor included</li>
               <li data-i18n="t2_f3">Postgres Migrations, Stripe/Polar Billing, STRIDE API &amp; Context Diet</li>
               <li data-i18n="t2_f4">Pro Chrome Extension License Key + lifetime v1.x updates</li>
             </ul>
-            <a href="#pricing" class="btn btn-primary" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="t2_cta">Get Pro Vault ($19)</a>
+            <a href="#pricing" class="btn btn-primary btn-full" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="t2_cta">Get Pro Vault ($19)</a>
           </article>
 
-          <article class="card price-card">
+          <article class="price-card">
             <div class="price-head">
+              <p class="tier-kicker mono" data-i18n="tier3_kicker">UP TO 15 SEATS</p>
               <h3 data-i18n="tier3_name">Team &amp; Agency License</h3>
-              <p class="price-tag">$129 <span class="muted small" data-i18n="onetime">one-time</span></p>
+              <p class="price-num mono">$129 <span class="price-term" data-i18n="onetime">one-time</span></p>
             </div>
-            <p class="muted" data-i18n="tier3_desc">For engineering teams &amp; dev agencies shipping AI-built software.</p>
+            <p class="price-desc" data-i18n="tier3_desc">For engineering teams and dev agencies shipping AI-assisted production software.</p>
             <ul class="check-list">
               <li data-i18n="t3_f1">Everything in Indie Pro Vault for up to 15 seats</li>
-              <li data-i18n="t3_f2">Commercial rights to deploy across all client repositories &amp; CI pipelines</li>
+              <li data-i18n="t3_f2">Commercial rights across client repositories &amp; CI pipelines</li>
               <li data-i18n="t3_f3">Strict CI/CD policy pack &amp; custom rule templates</li>
-              <li data-i18n="t3_f4">Priority GitHub issues &amp; private release zip archive</li>
+              <li data-i18n="t3_f4">Priority GitHub issues &amp; private release ZIP archive</li>
             </ul>
-            <a href="#pricing" class="btn btn-secondary" data-checkout="teamLicense" target="_blank" rel="noopener noreferrer" data-i18n="t3_cta">Get Team License ($129)</a>
+            <a href="#pricing" class="btn btn-secondary btn-full" data-checkout="teamLicense" target="_blank" rel="noopener noreferrer" data-i18n="t3_cta">Get Team License ($129)</a>
           </article>
         </div>
-
-        <aside class="creator-callout card">
-          <div class="callout-copy">
-            <p class="eyebrow" data-i18n="callout_eyebrow">NEED JUST ONE WORKFLOW?</p>
-            <h3 data-i18n="callout_title">Grab any individual Pro Skill standalone — or save over 80% with the $19 Vault.</h3>
-            <p class="muted" data-i18n="callout_desc">Every Pro Skill is also available individually ($12–$19) with its full reference rubric and zero-dependency audit script, delivered as a SHA-256 verified ZIP archive.</p>
-          </div>
-          <a href="#pricing" class="btn btn-primary callout-cta" data-checkout="singleSkill" target="_blank" rel="noopener noreferrer" data-i18n="callout_cta">Buy Individual Skill ($15)</a>
-        </aside>
       </div>
     </section>
 
     <!-- FAQ -->
-    <section id="faq" class="section surface-alt">
+    <section id="faq" class="section section-ruled">
       <div class="shell faq-shell">
         <div class="section-head">
-          <p class="eyebrow">FAQ</p>
+          <p class="kicker mono">FAQ</p>
           <h2 data-i18n="faq_title">Common questions</h2>
         </div>
 
-        <section aria-label="Frequently asked questions" class="faq-list">
+        <div class="faq-list">
           <details name="faq" open>
             <summary data-i18n="faq1_q">Which AI coding agents are supported?</summary>
             <p data-i18n="faq1_a">All 8 Pro Skills and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.</p>
           </details>
           <details name="faq">
             <summary data-i18n="faq2_q">Does the live scanner or Chrome Extension upload my code?</summary>
-            <p data-i18n="faq2_a">Never. Both the web scanner on this page and the Chrome Extension run 100% locally inside your browser with zero external telemetry or API calls. Read our full Privacy Policy anytime.</p>
+            <p data-i18n="faq2_a">Never. Both the web scanner on this page and the Chrome Extension run 100% locally inside your browser with zero external telemetry or API calls.</p>
           </details>
           <details name="faq">
             <summary data-i18n="faq3_q">How are the Pro Skills delivered after purchase?</summary>
             <p data-i18n="faq3_a">Immediately after checkout, you receive a SHA-256 verified ZIP archive containing all 8 skill folders (SKILL.md + references + executable scripts) plus your Pro Extension license key.</p>
           </details>
           <details name="faq">
-            <summary data-i18n="faq4_q">Can I buy a single skill instead of the full bundle?</summary>
-            <p data-i18n="faq4_a">Yes — individual skills retail from $12 to $19 each. The $19 Pro Vault unlocks all 8 skills plus the Pro Chrome Extension license and saves over 80%.</p>
+            <summary data-i18n="faq4_q">How much does the Pro Vault save compared to solo skills?</summary>
+            <p data-i18n="faq4_a">Individual skills carry $12–$19 solo value ($118 combined). The $19 Pro Vault launch bundle unlocks all 8 skills plus the Pro Chrome Extension license — saving over 80%.</p>
           </details>
-        </section>
+        </div>
       </div>
     </section>
   </main>
 
+  <!-- 5-COLUMN MINIMAL FOOTER (Exact skills.sh footer anatomy) -->
   <footer class="site-footer">
-    <div class="shell footer-inner">
-      <div>
-        <strong>SkillAnvil</strong> — <span class="muted" data-i18n="footer_tag">Forged by AL | Sharif (@TheGhost-s). Open-core MIT CLI + Commercial Pro Skill Vault.</span>
+    <div class="shell">
+      <div class="footer-cols">
+        <div class="footer-col">
+          <h3 class="mono" data-i18n="ft_browse">DIRECTORY</h3>
+          <ul>
+            <li><a href="#directory" data-filter-jump="all" data-i18n="tab_all">All Skills (9)</a></li>
+            <li><a href="#directory" data-filter-jump="pro" data-i18n="tab_pro">Pro Vault ($19)</a></li>
+            <li><a href="#directory" data-filter-jump="free" data-i18n="tab_free">Open Source (MIT)</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="mono" data-i18n="ft_topics">TOPICS</h3>
+          <ul>
+            <li><a href="#directory" data-filter-jump="security" data-i18n="tab_security">Security</a></li>
+            <li><a href="#directory" data-filter-jump="backend" data-i18n="tab_backend">Backend &amp; Billing</a></li>
+            <li><a href="#directory" data-filter-jump="growth" data-i18n="tab_growth">Quality &amp; Growth</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="mono" data-i18n="ft_agents">AGENTS</h3>
+          <ul>
+            <li><a href="#top">Google Antigravity</a></li>
+            <li><a href="#top">Claude Code</a></li>
+            <li><a href="#top">Cursor &amp; Codex</a></li>
+            <li><a href="#top">Windsurf &amp; Copilot</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="mono" data-i18n="ft_tools">TOOLS</h3>
+          <ul>
+            <li><a href="#audits" data-i18n="nav_audits">Live Audits</a></li>
+            <li><a href="#ecosystem" data-i18n="p2_title">6-Agent Sync CLI</a></li>
+            <li><a href="#ecosystem" data-i18n="p3_title">Chrome Extension</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h3 class="mono" data-i18n="ft_project">PROJECT</h3>
+          <ul>
+            <li><a href="https://github.com/TheGhost-s/skillanvil" target="_blank" rel="noopener noreferrer">GitHub</a></li>
+            <li><a href="#pricing" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="ft_gumroad">Pro Vault ($19)</a></li>
+            <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
+          </ul>
+        </div>
       </div>
-      <nav aria-label="Footer">
-        <ul>
-          <li><a href="https://github.com/TheGhost-s/skillanvil" target="_blank" rel="noopener noreferrer">GitHub</a></li>
-          <li><a href="privacy.html" data-i18n="footer_privacy">Privacy Policy</a></li>
-          <li><a href="#workbench" data-i18n="nav_workbench">Live Scanner</a></li>
-        </ul>
-      </nav>
+
+      <div class="footer-colophon">
+        <p data-i18n="footer_left">Forged with precision by AL | Sharif (@TheGhost-s).</p>
+        <p>
+          <a href="https://github.com/TheGhost-s/skillanvil" target="_blank" rel="noopener noreferrer" data-i18n="footer_right">SkillAnvil Open-Core is MIT licensed on GitHub.</a>
+        </p>
+      </div>
     </div>
   </footer>
 
-  <!-- NATIVE MODAL DIALOG FOR SKILL PREVIEW -->
+  <!-- skills.sh-STYLE 2-COLUMN SKILL DETAIL MODAL -->
   <dialog id="skill-dialog" class="skill-dialog" closedby="any" aria-labelledby="dialog-title">
-    <div class="dialog-inner">
-      <div class="dialog-header">
-        <div class="dialog-title-wrap">
-          <p id="dialog-eyebrow" class="eyebrow mono">PRO SKILL PREVIEW</p>
-          <h1 id="dialog-title">Skill Name</h1>
-        </div>
+    <div class="dialog-shell">
+      <div class="dialog-topbar">
+        <p id="dialog-breadcrumb" class="dialog-crumb mono" dir="ltr">skills / skillanvil / pro-vault / skill</p>
         <form method="dialog">
-          <button type="submit" value="close" class="icon-close-btn" aria-label="Close preview" autofocus>×</button>
+          <button type="submit" value="close" class="icon-close-btn" aria-label="Close skill details" autofocus>×</button>
         </form>
       </div>
-      <div id="dialog-body" class="dialog-body"></div>
-      <form method="dialog" class="dialog-footer">
-        <button type="submit" value="close" class="btn btn-secondary" data-i18n="close_btn">Close</button>
-        <a id="dialog-cta" href="#pricing" class="btn btn-primary" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock in Pro Vault ($19)</a>
-      </form>
+
+      <div class="dialog-grid">
+        <!-- Main Left Column -->
+        <div class="dialog-main">
+          <div class="dialog-title-block">
+            <h1 id="dialog-title" class="dialog-h1" dir="ltr">skill-name</h1>
+            <div class="dialog-pills">
+              <span id="dialog-topic-pill" class="topic-pill mono">Security</span>
+              <span id="dialog-tier-pill" class="topic-pill mono">Pro Vault ($19)</span>
+            </div>
+          </div>
+
+          <!-- INSTALLATION with Command | Prompt segmented tabs -->
+          <section class="detail-block" aria-labelledby="install-heading">
+            <div class="detail-block-head">
+              <h2 id="install-heading" class="kicker mono" data-i18n="dlg_install">INSTALLATION</h2>
+              <div class="seg-tabs" role="tablist" aria-label="Installation mode">
+                <button id="tab-mode-cmd" type="button" role="tab" class="seg-tab mono" data-install-mode="command" aria-selected="true" data-i18n="dlg_cmd">Command</button>
+                <button id="tab-mode-prompt" type="button" role="tab" class="seg-tab mono" data-install-mode="prompt" aria-selected="false" data-i18n="dlg_prompt">Prompt</button>
+              </div>
+            </div>
+            <div class="terminal-box detail-term" dir="ltr">
+              <span id="dialog-term-prefix" class="term-prompt" aria-hidden="true">$</span>
+              <pre id="dialog-install-pre" class="term-pre"><code id="dialog-install-code"></code></pre>
+              <button id="dialog-copy-btn" type="button" class="term-copy-btn" aria-label="Copy installation snippet">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"/>
+                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
+            </div>
+          </section>
+
+          <!-- SUMMARY Box -->
+          <section class="detail-block" aria-labelledby="summary-heading">
+            <h2 id="summary-heading" class="kicker mono" data-i18n="dlg_summary">SUMMARY</h2>
+            <div class="summary-card">
+              <p id="dialog-summary-lead" class="summary-lead"></p>
+              <ul id="dialog-summary-list" class="summary-bullets"></ul>
+            </div>
+          </section>
+
+          <!-- BUNDLE CONTENTS -->
+          <section class="detail-block" aria-labelledby="files-heading">
+            <h2 id="files-heading" class="kicker mono" data-i18n="dlg_files">INCLUDED FILES</h2>
+            <ul id="dialog-files-list" class="files-list mono" dir="ltr"></ul>
+          </section>
+        </div>
+
+        <!-- Right Metadata & Security Audits Sidebar (exact skills.sh detail sidebar) -->
+        <aside class="dialog-sidebar" aria-label="Skill telemetry and security audits">
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_score">AUDIT SCORE</span>
+            <div class="side-big-val mono" dir="ltr">100/100</div>
+            <div id="dialog-sparkline" class="side-spark" aria-hidden="true"></div>
+          </div>
+
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_budget">TOKEN BUDGET</span>
+            <p id="dialog-tokens" class="side-val mono" dir="ltr">~712 tok · $1.64/mo</p>
+          </div>
+
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_repo">REPOSITORY</span>
+            <p class="side-repo mono" dir="ltr">
+              <svg class="seal-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+                <path d="M12 2l2.4 2.4 3.4-.5.9 3.3 3.1 1.4-.9 3.3.9 3.3-3.1 1.4-.9 3.3-3.4-.5L12 22l-2.4-2.4-3.4.5-.9-3.3-3.1-1.4.9-3.3-.9-3.3 3.1-1.4.9-3.3 3.4.5L12 2z"/>
+                <path d="m9 12 2 2 4-4"/>
+              </svg>
+              <span>TheGhost-s/skillanvil</span>
+            </p>
+          </div>
+
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_audits">SECURITY AUDITS</span>
+            <ul id="dialog-audits-list" class="audit-rows"></ul>
+          </div>
+
+          <div class="side-cta-wrap">
+            <a id="dialog-cta" href="#pricing" class="btn btn-primary btn-full" data-checkout="indiePro" target="_blank" rel="noopener noreferrer" data-i18n="dialog_unlock">Unlock Pro Vault ($19)</a>
+            <form method="dialog">
+              <button type="submit" value="close" class="btn btn-secondary btn-full" data-i18n="close_btn">Close</button>
+            </form>
+          </div>
+        </aside>
+      </div>
     </div>
   </dialog>
 

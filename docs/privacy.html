@@ -1,66 +1,87 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" dir="ltr">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="color-scheme" content="light dark">
-  <script>
-    try {
-      const saved = localStorage.getItem('skillanvil-color-scheme');
-      if (saved === 'light' || saved === 'dark') {
-        document.querySelector('meta[name="color-scheme"]').content = saved;
-      }
-    } catch {}
-  </script>
-  <title>Privacy Policy | SkillAnvil</title>
-  <meta name="description" content="SkillAnvil Inspector Chrome Extension and Web Scanner privacy policy: 100% local on-device execution with zero data collection.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <title>Privacy Policy — SkillAnvil</title>
   <link rel="icon" type="image/png" href="assets/icon-128.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500;600&family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
+  <style>
+    .privacy-shell { max-inline-size: 46rem; }
+    .privacy-stack { display: flex; flex-direction: column; gap: 1.5rem; margin-block-start: 1.5rem; }
+    .privacy-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 1.35rem 1.5rem; }
+    .privacy-card h2 { font-size: 1.05rem; margin-block-end: 0.55rem; }
+    .privacy-card p, .privacy-card li { color: var(--ink-muted); font-size: 0.92rem; line-height: 1.65; }
+    .privacy-card ul { display: flex; flex-direction: column; gap: 0.4rem; margin-block-start: 0.5rem; padding-inline-start: 1.15rem; list-style: disc; }
+  </style>
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('skillanvil_theme');
+        var mode = (saved === 'light' || saved === 'dark') ? saved : 'dark';
+        var meta = document.querySelector('meta[name="color-scheme"]');
+        if (meta) meta.setAttribute('content', mode);
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body>
   <header class="site-header">
     <div class="shell header-inner">
-      <a href="index.html" class="brand-link">
-        <img src="assets/icon-128.png" alt="SkillAnvil mark" width="32" height="32">
+      <a href="index.html" class="brand" aria-label="SkillAnvil Home">
+        <svg class="brand-mark" width="28" height="20" viewBox="0 0 36 24" fill="currentColor" aria-hidden="true">
+          <polygon points="1,4 9,4 8,9 4,9"/>
+          <polygon points="11,2 35,2 33,6 10,6"/>
+          <polygon points="27,7 34,7 30,11 26,11"/>
+          <polygon points="9,7 15,7 12,15 10,12 9,12"/>
+          <polygon points="21,7 26,7 26,12 24,12 23,15"/>
+          <path d="M16.2 7h3.6l6.7 13h2.5v2.5h-6.6V20h-1.6l-1.5-3.2h-5.6L12.2 20h-1.6v2.5H4V20h2.5L13.2 7h3zm1.8 4.4-2 4.1h4l-2-4.1z"/>
+          <polygon points="13.5,18.4 22.5,18.4 24,22.5 21,22.5 19.8,20.5 16.2,20.5 15,22.5 12,22.5"/>
+        </svg>
+        <span class="brand-slash" aria-hidden="true">/</span>
         <span class="brand-name">SkillAnvil</span>
       </a>
-      <a href="index.html" class="btn btn-secondary btn-sm">← Back to Storefront</a>
+      <a href="index.html" class="util-btn">← Back to Directory</a>
     </div>
   </header>
 
   <main class="section">
-    <article class="shell privacy-article">
-      <h1>Privacy Policy for SkillAnvil Inspector &amp; Web Scanner</h1>
-      <p class="muted">Last updated: December 29, 2026</p>
+    <div class="shell privacy-shell">
+      <p class="kicker mono">PRIVACY POLICY</p>
+      <h1 style="margin-block-start: 0.4rem;">SkillAnvil Inspector &amp; Web Scanner</h1>
+      <p class="section-sub">Last updated: December 29, 2026</p>
 
-      <section class="card privacy-card">
-        <h2>1. Zero Data Collection</h2>
-        <p><strong>SkillAnvil Inspector</strong> (Chrome Extension) and the <strong>SkillAnvil Web Scanner</strong> do not collect, transmit, sell, or share any personal data, browsing history, source code, or clipboard contents.</p>
-      </section>
+      <div class="privacy-stack">
+        <section class="privacy-card">
+          <h2>1. Local-Only Processing</h2>
+          <p>Both the SkillAnvil Inspector Chrome Extension and the live SkillAnvil web auditor run 100% locally inside your browser. Neither tool transmits your <code>SKILL.md</code> files, source code, browsing history, clipboard contents, or audit reports to any external server.</p>
+        </section>
 
-      <section class="card privacy-card">
-        <h2>2. Local On-Device Storage</h2>
-        <p>When you bookmark a skill to your local vault or activate an optional Pro license key inside the Chrome Extension, those values are stored exclusively on your own device via <code>chrome.storage.local</code> and <code>chrome.storage.session</code>. You can clear all stored items at any time using the <strong>Clear</strong> button inside the side panel or by uninstalling the extension.</p>
-      </section>
+        <section class="privacy-card">
+          <h2>2. Data Stored Locally</h2>
+          <p>We store only lightweight preferences on your own device:</p>
+          <ul>
+            <li><strong>Web Storefront (<code>localStorage</code>):</strong> Selected display language (English or Arabic) and dark/light theme preference.</li>
+            <li><strong>Chrome Extension (<code>chrome.storage.local</code>):</strong> Bookmarked skill audits you choose to save locally and your optional Pro license key.</li>
+          </ul>
+        </section>
 
-      <section class="card privacy-card">
-        <h2>3. Host Permissions Usage</h2>
-        <p>The Chrome Extension requests read access solely on supported code and agent-skill websites (<code>github.com</code>, <code>raw.githubusercontent.com</code>, <code>skills.sh</code>, <code>mcpmarket.com</code>, <code>agensi.io</code>, and <code>agentskills.io</code>) strictly to scan visible <code>SKILL.md</code> / instruction files locally in your browser and render the trust score badge.</p>
-      </section>
+        <section class="privacy-card">
+          <h2>3. Zero Telemetry &amp; External Checkout</h2>
+          <p>SkillAnvil contains zero analytics scripts, zero tracking pixels, zero remote code execution, and zero outbound tracking requests. Optional Pro Vault purchases are processed externally by Gumroad or Polar.sh under their respective privacy policies.</p>
+        </section>
 
-      <section class="card privacy-card">
-        <h2>4. Third-Party Services &amp; Analytics</h2>
-        <p>The Chrome Extension contains zero analytics, zero tracking pixels, zero remote code, and makes zero outbound network requests. Optional Pro Vault purchases are processed externally by the merchant of record you choose (Polar.sh or Gumroad) under their respective privacy policies.</p>
-      </section>
-
-      <section class="card privacy-card">
-        <h2>5. Contact</h2>
-        <p>For privacy questions or security reports, open an issue at <a href="https://github.com/TheGhost-s/skillanvil/issues">github.com/TheGhost-s/skillanvil/issues</a>.</p>
-      </section>
-    </article>
+        <section class="privacy-card">
+          <h2>4. Contact</h2>
+          <p>Questions or security disclosures can be opened at <a href="https://github.com/TheGhost-s/skillanvil/issues" target="_blank" rel="noopener noreferrer" style="text-decoration: underline;">github.com/TheGhost-s/skillanvil/issues</a>.</p>
+        </section>
+      </div>
+    </div>
   </main>
 </body>
 </html>
