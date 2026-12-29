@@ -1,0 +1,137 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://theghost-s.github.io/skillanvil/schemas/skill.schema.json",
+  "title": "SkillAnvil Registry Skill Entry",
+  "type": "object",
+  "required": [
+    "slug",
+    "access",
+    "bundleId",
+    "category",
+    "license",
+    "provenanceTier",
+    "capabilities",
+    "author",
+    "agents",
+    "summary",
+    "installCommand",
+    "prompt",
+    "files",
+    "audit"
+  ],
+  "additionalProperties": false,
+  "properties": {
+    "slug": { "type": "string", "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$", "maxLength": 64 },
+    "access": { "type": "string", "enum": ["free", "paid"] },
+    "bundleId": { "type": ["string", "null"], "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$" },
+    "category": { "type": "string", "enum": ["security", "backend", "growth", "design", "devops"] },
+    "license": {
+      "type": "string",
+      "enum": ["MIT", "Apache-2.0", "BSD-3-Clause", "BSD-2-Clause", "ISC", "CC0-1.0", "Commercial"]
+    },
+    "provenanceTier": {
+      "type": "string",
+      "enum": ["T1", "T2", "T3"],
+      "description": "T1: Automated Audit, T2: Verified Maintainer, T3: Human + Script Review"
+    },
+    "capabilities": {
+      "type": "object",
+      "required": ["promptOnly", "hasScripts", "networkAccess", "usesMcp"],
+      "additionalProperties": false,
+      "properties": {
+        "promptOnly": { "type": "boolean" },
+        "hasScripts": { "type": "boolean" },
+        "networkAccess": { "type": "boolean" },
+        "usesMcp": { "type": "boolean" }
+      }
+    },
+    "author": {
+      "type": "object",
+      "required": ["github", "repo"],
+      "additionalProperties": false,
+      "properties": {
+        "github": { "type": "string", "minLength": 1 },
+        "repo": { "type": "string", "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" }
+      }
+    },
+    "source": {
+      "type": ["object", "null"],
+      "additionalProperties": false,
+      "required": ["repoUrl", "skillDir", "skillPath", "commit_sha", "sha256_tree_hash"],
+      "properties": {
+        "repoUrl": { "type": "string", "pattern": "^https://github\\.com/[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$" },
+        "skillDir": { "type": "string", "minLength": 1 },
+        "skillPath": { "type": "string", "pattern": "SKILL\\.md$" },
+        "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "sha256_tree_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "agents": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "enum": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"] }
+    },
+    "spark": {
+      "type": "array",
+      "minItems": 4,
+      "maxItems": 12,
+      "items": { "type": "number", "minimum": 0, "maximum": 100 }
+    },
+    "summary": {
+      "type": "object",
+      "required": ["en", "ar"],
+      "additionalProperties": false,
+      "properties": {
+        "en": {
+          "type": "object",
+          "required": ["tag", "lead", "bullets"],
+          "properties": {
+            "tag": { "type": "string", "minLength": 2, "maxLength": 28 },
+            "lead": { "type": "string", "minLength": 10, "maxLength": 240 },
+            "bullets": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } }
+          }
+        },
+        "ar": {
+          "type": "object",
+          "required": ["tag", "lead", "bullets"],
+          "properties": {
+            "tag": { "type": "string", "minLength": 2, "maxLength": 32 },
+            "lead": { "type": "string", "minLength": 10, "maxLength": 260 },
+            "bullets": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "type": "string" } }
+          }
+        }
+      }
+    },
+    "installCommand": { "type": "string", "minLength": 4 },
+    "prompt": { "type": "string", "minLength": 12 },
+    "files": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["path", "role"],
+        "additionalProperties": false,
+        "properties": {
+          "path": { "type": "string", "minLength": 1 },
+          "role": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "audit": {
+      "type": "object",
+      "required": ["verdict", "grade", "score", "tokens", "monthlyCostUsd", "auditedAt", "auditorVersion", "pinned_commit_sha", "sha256_tree_hash"],
+      "additionalProperties": false,
+      "properties": {
+        "verdict": { "type": "string", "enum": ["PASS", "WARN", "BLOCK"] },
+        "grade": { "type": "string", "enum": ["A", "B", "C", "D", "F"] },
+        "score": { "type": "integer", "minimum": 0, "maximum": 100 },
+        "tokens": { "type": "integer", "minimum": 1 },
+        "monthlyCostUsd": { "type": "number", "minimum": 0 },
+        "auditedAt": { "type": "string" },
+        "auditorVersion": { "type": "string" },
+        "pinned_commit_sha": { "type": ["string", "null"], "pattern": "^[0-9a-f]{40}$" },
+        "sha256_tree_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    }
+  }
+}

@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   verify:
     runs-on: ubuntu-latest
@@ -15,6 +18,10 @@ jobs:
           node-version: "22"
       - name: Run Unit & Integration Tests
         run: npm test
+      - name: Verify Registry Schemas & Compiled Feeds Freshness
+        run: node scripts/build-registry.mjs --check
+      - name: Verify Local Community Registry Integrity
+        run: node scripts/audit-submission.mjs --local
       - name: Audit Open-Core Example Skills (Strict Grade-A Gate)
         run: node ./cli/bin/skillanvil.mjs audit ./examples --strict --min-score 92
       - name: Verify ZIP Packaging Pipeline

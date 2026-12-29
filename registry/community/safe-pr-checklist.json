@@ -1,0 +1,66 @@
+{
+  "slug": "safe-pr-checklist",
+  "access": "free",
+  "bundleId": null,
+  "category": "security",
+  "license": "MIT",
+  "provenanceTier": "T2",
+  "capabilities": {
+    "promptOnly": true,
+    "hasScripts": false,
+    "networkAccess": false,
+    "usesMcp": false
+  },
+  "author": {
+    "github": "TheGhost-s",
+    "repo": "TheGhost-s/skillanvil"
+  },
+  "source": {
+    "repoUrl": "https://github.com/TheGhost-s/skillanvil",
+    "skillDir": "examples/safe-pr-checklist",
+    "skillPath": "examples/safe-pr-checklist/SKILL.md",
+    "commit_sha": "d34955edc2f2c4f1f0b3ab15ee88eaa9711ffe97",
+    "sha256_tree_hash": "585c8faff6cce707d3f31964d824252a8800c8fbf1f902fa6509f662de13eae7"
+  },
+  "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+  "spark": [72, 64, 54, 46, 38, 30, 24, 18],
+  "summary": {
+    "en": {
+      "tag": "Open Source",
+      "lead": "MIT-licensed starter skill included in the public repository to test SkillAnvil audit, sync, and pack flows.",
+      "bullets": [
+        "Audits branch diffs against main for accidental credentials, .env files, and debug leftovers",
+        "Enforces pre-PR test execution and structured READY / NEEDS_FIX review summaries",
+        "Demonstrates Grade-A (100/100) progressive-disclosure SKILL.md authoring in ~313 tokens",
+        "Free MIT license — pinned to immutable commit d34955e on github.com/TheGhost-s/skillanvil"
+      ]
+    },
+    "ar": {
+      "tag": "مفتوح المصدر",
+      "lead": "سكيل مفتوح المصدر بترخيص MIT مضمّن مجاناً في المستودع العام لتجربة أوامر الفحص والمزامنة فوراً.",
+      "bullets": [
+        "يفحص فروقات الفرع قبل فتح PR لمنع تسرب المفاتيح أو ملفات .env أو بقايا التطوير",
+        "يفرض تشغيل الاختبارات وكتابة ملخص مراجعة واضح قبل الدمج",
+        "نموذج عملي لكتابة سكيل بتقييم 100/100 بوزن خفيف (~313 توكن)",
+        "مجاني بترخيص MIT ومثبّت على الالتزام d34955e في مستودع TheGhost-s/skillanvil"
+      ]
+    }
+  },
+  "installCommand": "npx skillanvil audit ./examples --strict && npx skillanvil sync ./examples",
+  "prompt": "Use safe-pr-checklist from examples/safe-pr-checklist/SKILL.md to review our current git diff against main for accidental secrets, stray debug logs, and failing tests before opening a PR.",
+  "files": [
+    { "path": "examples/safe-pr-checklist/SKILL.md", "role": "1.1 KB · MIT" },
+    { "path": "examples/safe-pr-checklist/references/checklist.md", "role": "0.6 KB · Rubric" }
+  ],
+  "audit": {
+    "verdict": "PASS",
+    "grade": "A",
+    "score": 100,
+    "tokens": 313,
+    "monthlyCostUsd": 0.72,
+    "auditedAt": "2026-12-29T00:00:00Z",
+    "auditorVersion": "1.0.0",
+    "pinned_commit_sha": "d34955edc2f2c4f1f0b3ab15ee88eaa9711ffe97",
+    "sha256_tree_hash": "585c8faff6cce707d3f31964d824252a8800c8fbf1f902fa6509f662de13eae7"
+  }
+}

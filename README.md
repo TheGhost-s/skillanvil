@@ -114,11 +114,13 @@ Need battle-tested production workflows right out of the box? The commercial **S
 
 ```text
 skillanvil/
+├── registry/           # Data-driven skill & multi-bundle JSON manifests + schemas + Phase 2 Scout contract
+├── scripts/            # Deterministic registry compiler (docs/data + .well-known/skills) & Anti-TOCTOU auditor
 ├── cli/                # Zero-dependency Node.js ESM CLI (audit, sync, compress, pack, init)
 ├── chrome-extension/   # Manifest V3 Chrome Extension + CHROMEWEBSTORE.md submission kit
-├── docs/               # GitHub Pages bilingual (EN/AR) storefront + live in-browser scanner
+├── docs/               # GitHub Pages bilingual (EN/AR) directory, Trust Cards & live in-browser scanner
 ├── examples/           # MIT-licensed Grade-A sample skill for testing CLI audit/sync/pack
-├── tests/              # Automated unit & integration test suite (`npm test`)
+├── tests/              # Automated unit, security & registry test suite (`npm test`)
 └── action.yml          # GitHub Action for PR skill security & token-budget gates
 ```
 

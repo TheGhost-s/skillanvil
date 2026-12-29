@@ -1,6 +1,6 @@
 // ============================================================================
-// CHECKOUT LINKS — Drop in your live Gumroad or Polar.sh checkout URLs below.
-// Updating these URLs automatically updates every Pro purchase CTA on the site.
+// CHECKOUT LINKS — Fallback defaults; live bundles also hydrate from
+// registry/bundles.json -> docs/data/bundles.json automatically.
 // ============================================================================
 const CHECKOUT_URL = {
   indiePro: 'https://zaedsafy.gumroad.com/l/ixaukh',     // Indie Builder Pro Vault ($19)
@@ -9,12 +9,44 @@ const CHECKOUT_URL = {
 };
 
 /**
- * SkillAnvil Verified Agent Skills Directory & Security Workbench
- * - skills.sh-inspired stark monochrome directory + 2-column skill detail view
+ * SkillAnvil Data-Driven Skill Registry & Local Security Workbench
+ * - Hydrates skills and bundles dynamically from docs/data/{skills,bundles}.json
+ * - Transparent Trust Card: Provenance Tiers (T1/T2/T3), Capabilities, & Pinned-Commit Advisory
  * - Deterministic local 28-rule SKILL.md auditor & Context Diet compressor
  * - Full English (LTR) <-> Arabic (RTL) localization with Bidi isolation
- * - Native modal mobile drawer & dark/light color-scheme switcher
  */
+
+const PROVENANCE_LABELS = {
+  en: {
+    T1: 'T1 · Automated Audit',
+    T2: 'T2 · Verified Maintainer',
+    T3: 'T3 · Human + Script Review'
+  },
+  ar: {
+    T1: 'T1 · تدقيق آلي',
+    T2: 'T2 · مطوّر موثّق',
+    T3: 'T3 · مراجعة بشرية + سكربتات'
+  }
+};
+
+const CAPABILITY_LABELS = {
+  en: {
+    promptOnly: 'Prompt-Only',
+    hasScripts: 'Scripts',
+    networkAccess: 'Network',
+    usesMcp: 'Uses MCP',
+    yes: 'Yes',
+    no: 'No'
+  },
+  ar: {
+    promptOnly: 'نصي فقط',
+    hasScripts: 'سكربتات',
+    networkAccess: 'شبكة',
+    usesMcp: 'يستخدم MCP',
+    yes: 'نعم',
+    no: 'لا'
+  }
+};
 
 const I18N = {
   en: {
@@ -36,11 +68,14 @@ const I18N = {
     play_btn: 'Play',
     available_agents: 'AVAILABLE FOR THESE AGENTS',
     dir_kicker: 'VERIFIED SKILLS DIRECTORY',
+    submit_skill_btn: '+ Submit a Skill',
+    submit_skill_plain: 'Submit a Skill',
     search_label: 'Search verified skills',
-    search_placeholder: 'Search verified skills, scripts, topics...',
+    search_placeholder: 'Search verified skills, scripts, licenses, topics...',
     tab_all: 'All Skills (9)',
     tab_pro: 'Pro Vault ($19)',
     tab_free: 'Open Source (MIT)',
+    tab_design_soon: 'Design & UI (Soon)',
     tab_security: 'Security',
     tab_backend: 'Backend & Billing',
     tab_growth: 'Quality & Growth',
@@ -49,6 +84,8 @@ const I18N = {
     col_audit: 'AUDIT',
     col_tier: 'ACCESS',
     dir_empty: 'No matching skills found. Try clearing your search query.',
+    dir_coming_soon: 'Design & UI Polish Pack ($29 planned) — 100% original responsive, RTL Bidi, and WCAG contrast skills coming soon.',
+    dir_load_error: 'Unable to load registry feed. Reload the page to retry.',
     bundle_row: '+ Unlock all 8 Pro Vault skills + executable scripts + Chrome Extension license ($19 one-time)',
     wb_eyebrow: 'LIVE SECURITY AUDITS — 100% LOCAL IN BROWSER',
     wb_title: 'Audit and compress any SKILL.md before your agent reads it',
@@ -106,13 +143,13 @@ const I18N = {
     t3_cta: 'Get Team License ($129)',
     faq_title: 'Common questions',
     faq1_q: 'Which AI coding agents are supported?',
-    faq1_a: 'All 8 Pro Skills and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.',
+    faq1_a: 'All Pro Skills, community skills, and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.',
     faq2_q: 'Does the live scanner or Chrome Extension upload my code?',
     faq2_a: 'Never. Both the web scanner on this page and the Chrome Extension run 100% locally inside your browser with zero external telemetry or API calls.',
-    faq3_q: 'How are the Pro Skills delivered after purchase?',
-    faq3_a: 'Immediately after checkout, you receive a SHA-256 verified ZIP archive containing all 8 skill folders (SKILL.md + references + executable scripts) plus your Pro Extension license key.',
+    faq3_q: 'How are community skills audited and pinned?',
+    faq3_a: 'Every free community skill must carry an OSI license and an immutable 40-character Git commit SHA plus SHA-256 tree hash. Isolated CI audits the pinned tree with zero untrusted code execution; if upstream commits change, the audit must be re-verified.',
     faq4_q: 'How much does the Pro Vault save compared to solo skills?',
-    faq4_a: 'Individual skills carry $12–$19 solo value ($118 combined). The $19 Pro Vault launch bundle unlocks all 8 skills plus the Pro Chrome Extension license — saving over 80%.',
+    faq4_a: 'Individual skills carry $12–$19 solo value ($118 combined). The $19 Pro Vault launch bundle unlocks all 8 original skills plus the Pro Chrome Extension license — saving over 80%.',
     ft_browse: 'DIRECTORY',
     ft_topics: 'TOPICS',
     ft_agents: 'AGENTS',
@@ -128,11 +165,14 @@ const I18N = {
     dlg_summary: 'SUMMARY',
     dlg_files: 'INCLUDED FILES',
     dlg_score: 'AUDIT SCORE',
+    dlg_provenance: 'PROVENANCE TIER',
+    dlg_capabilities: 'CAPABILITIES',
     dlg_budget: 'TOKEN BUDGET',
     dlg_repo: 'REPOSITORY',
     dlg_audits: 'SECURITY AUDITS',
     dialog_unlock: 'Unlock Pro Vault ($19)',
-    dialog_clone_mit: 'View Open-Source Skill on GitHub',
+    dialog_clone_mit: 'View Pinned Commit on GitHub',
+    coming_soon_pill: 'Coming Soon',
     close_btn: 'Close'
   },
   ar: {
@@ -154,11 +194,14 @@ const I18N = {
     play_btn: 'تشغيل',
     available_agents: 'متوافق مع وكلاء البرمجة',
     dir_kicker: 'دليل السكيلز المُدقّقة',
+    submit_skill_btn: '+ أضف سكيل',
+    submit_skill_plain: 'أضف سكيل مجتمعي',
     search_label: 'ابحث في السكيلز المدققة',
-    search_placeholder: 'ابحث باسم السكيل أو السكربت أو التخصص...',
+    search_placeholder: 'ابحث باسم السكيل أو السكربت أو الرخصة أو التخصص...',
     tab_all: 'الكل (9)',
     tab_pro: 'حزمة Pro (\u2066$19\u2069)',
     tab_free: 'مفتوح المصدر (MIT)',
+    tab_design_soon: 'التصميم و UI (قريباً)',
     tab_security: 'الأمان',
     tab_backend: 'الباكند والدفع',
     tab_growth: 'الجودة والنمو',
@@ -167,6 +210,8 @@ const I18N = {
     col_audit: 'التدقيق',
     col_tier: 'الوصول',
     dir_empty: 'لا توجد نتائج مطابقة. جرّب مسح عبارة البحث.',
+    dir_coming_soon: 'حزمة التصميم وواجهات UI (\u2066$29\u2069 مخطط لها) — سكيلز أصلية 100% للتجاوب و RTL وتباين WCAG قريباً.',
+    dir_load_error: 'تعذّر تحميل بيانات الدليل. أعد تحميل الصفحة للمحاولة.',
     bundle_row: '+ افتح جميع الـ 8 سكيلز الاحترافية + سكربتات التشغيل + ترخيص إضافة كروم (\u2066$19\u2069 دفعة واحدة)',
     wb_eyebrow: 'فاحص أمان فوري — 100% محلي داخل متصفحك',
     wb_title: 'افحص واضغط أي ملف SKILL.md قبل أن يقرأه الوكيل',
@@ -227,10 +272,10 @@ const I18N = {
     faq1_a: 'تعمل جميع السكيلز وأداة المزامنة مباشرة مع Google Antigravity و Claude Code و Cursor و OpenAI Codex و Windsurf و GitHub Copilot.',
     faq2_q: 'هل يرسل الفاحص أو إضافة كروم الكود الخاص بي لأي خادم؟',
     faq2_a: 'أبداً. يعمل الفحص 100% محلياً داخل متصفحك بدون أي تتبع أو طلبات خارجية.',
-    faq3_q: 'كيف أستلم حزمة Pro بعد الدفع؟',
-    faq3_a: 'فوراً بعد إتمام الطلب، تحصل على أرشيف ZIP موثّق بـ SHA-256 يضم جميع الـ 8 سكيلز ومفتاح تفعيل إضافة كروم Pro.',
+    faq3_q: 'كيف يتم تدقيق وتثبيت السكيلز المجتمعية؟',
+    faq3_a: 'كل سكيل مجتمعي مجاني يجب أن يحمل رخصة OSI ومثبّت على التزام Git من 40 حرفاً مع بصمة شجرة SHA-256. يفحصه CI المعزول بدون تشغيل كود غير موثوق، وأي تعديل في الكود يتطلب إعادة تدقيق.',
     faq4_q: 'كم أوفّر عند شراء حزمة Pro Vault الكاملة؟',
-    faq4_a: 'قيمة السكيلز الفردية تتراوح بين \u2066$12\u2069 و \u2066$19\u2069 (بإجمالي \u2066$118\u2069)، بينما تفتح حزمة الإطلاق الكاملة بسعر \u2066$19\u2069 جميع الـ 8 سكيلز وترخيص إضافة كروم وتوفر أكثر من 80%.',
+    faq4_a: 'قيمة السكيلز الفردية تتراوح بين \u2066$12\u2069 و \u2066$19\u2069 (بإجمالي \u2066$118\u2069)، بينما تفتح حزمة الإطلاق الكاملة بسعر \u2066$19\u2069 جميع الـ 8 سكيلز الأصلية وترخيص إضافة كروم وتوفر أكثر من 80%.',
     ft_browse: 'الدليل',
     ft_topics: 'التخصصات',
     ft_agents: 'الوكلاء',
@@ -246,11 +291,14 @@ const I18N = {
     dlg_summary: 'الملخص التنفيذي',
     dlg_files: 'الملفات المضمنة',
     dlg_score: 'درجة التدقيق',
+    dlg_provenance: 'مستوى التحقق',
+    dlg_capabilities: 'القدرات والصلاحيات',
     dlg_budget: 'ميزانية التوكنز',
     dlg_repo: 'المستودع',
     dlg_audits: 'الفحوصات الأمنية',
     dialog_unlock: 'فتح حزمة Pro Vault (\u2066$19\u2069)',
-    dialog_clone_mit: 'عرض السكيل المفتوح على GitHub',
+    dialog_clone_mit: 'عرض الالتزام المثبّت على GitHub',
+    coming_soon_pill: 'قريباً',
     close_btn: 'إغلاق'
   }
 };
@@ -261,324 +309,6 @@ const HERO_COMMANDS = [
   'npx skillanvil sync ./skills --targets all',
   'npx skillanvil compress ./SKILL.md --write',
   'npx skillanvil pack ./skills --out ./dist'
-];
-
-// Directory Catalog: 8 Verified Grade-A Pro Vault Skills + 1 Open-Core MIT Skill
-const DIRECTORY_SKILLS = [
-  {
-    rank: 1,
-    slug: 'mcp-server-security-hardening',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'security',
-    tagEn: 'MCP Security',
-    tagAr: 'أمن MCP',
-    tokens: 832,
-    costMo: '$1.92/mo',
-    spark: [96, 88, 72, 58, 44, 34, 28, 22],
-    script: 'scripts/audit-mcp.mjs',
-    ref: 'references/mcp-threat-matrix.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/mcp-server-security-hardening/scripts/audit-mcp.mjs ./mcp_config.json',
-    prompt: 'Use the mcp-server-security-hardening skill to audit our mcp.json and custom MCP server tools for prompt injection, unpinned npx packages, plaintext tokens, and unsafe 0.0.0.0 bindings.',
-    leadEn: 'Hardens MCP client configs and custom Model Context Protocol servers against tool poisoning and supply-chain leaks.',
-    leadAr: 'يؤمّن إعدادات وخوادم Model Context Protocol ضد تسميم وصف الأدوات، تسريب الأسرار، وحزم npx غير المثبّتة.',
-    bulletsEn: [
-      'Scans mcp.json and tool definitions for hidden prompt-injection instructions and rug-pull patterns',
-      'Blocks unpinned npx -y supply-chain execution and flags hardcoded API tokens in env blocks',
-      'Detects unauthenticated 0.0.0.0 bindings and overly broad filesystem or shell permissions',
-      'Ships with executable scripts/audit-mcp.mjs returning machine-readable JSON findings'
-    ],
-    bulletsAr: [
-      'يفحص ملفات mcp.json وتعريفات الأدوات لكشف حقن الأوامر الخفي داخل الأوصاف',
-      'يمنع تشغيل حزم npx -y بدون إصدار محدد ويكشف مفاتيح API النصية داخل env',
-      'يكشف فتح السيرفر على 0.0.0.0 بدون مصادقة وصلاحيات الملفات والأوامر الواسعة',
-      'يأتي مع سكربت scripts/audit-mcp.mjs الجاهز للتشغيل محلياً أو داخل CI'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '3.1 KB · Grade A' },
-      { path: 'references/mcp-threat-matrix.md', role: '1.5 KB · Rubric' },
-      { path: 'scripts/audit-mcp.mjs', role: '3.4 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 2,
-    slug: 'postgres-zero-downtime-migrations',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'backend',
-    tagEn: 'Database Ops',
-    tagAr: 'قواعد البيانات',
-    tokens: 717,
-    costMo: '$1.66/mo',
-    spark: [92, 84, 70, 56, 46, 38, 30, 24],
-    script: 'scripts/audit-migration.mjs',
-    ref: 'references/lock-matrix.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/postgres-zero-downtime-migrations/scripts/audit-migration.mjs ./migrations',
-    prompt: 'Use postgres-zero-downtime-migrations to review our SQL/Prisma migrations, rewrite any ACCESS EXCLUSIVE locking statements with expand/contract patterns, and run scripts/audit-migration.mjs.',
-    leadEn: 'Audits and rewrites PostgreSQL, Prisma, and Drizzle migrations to eliminate table-locking production outages.',
-    leadAr: 'يدقّق ويعيد كتابة هجرات PostgreSQL و Prisma و Drizzle لمنع أقفال الجداول وتوقف الإنتاج.',
-    bulletsEn: [
-      'Flags blocking CREATE INDEX, ADD COLUMN NOT NULL without defaults, and full-table type rewrites',
-      'Enforces lock_timeout, statement_timeout, CONCURRENTLY index creation, and NOT VALID constraints',
-      'Includes PostgreSQL 12–17 lock-level reference matrix for instant agent look-up',
-      'Ships with executable scripts/audit-migration.mjs to gate SQL pull requests in CI'
-    ],
-    bulletsAr: [
-      'يكشف الفهارس المقفلة للجداول وإضافة أعمدة NOT NULL وتغيير الأنواع المسبب لإعادة كتابة الجدول',
-      'يفرض lock_timeout وإنشاء الفهارس بـ CONCURRENTLY وفحص القيود بـ NOT VALID',
-      'يضم مصفوفة أقفال PostgreSQL 12–17 كمرجع مضغوط للوكيل',
-      'يتضمن سكربت scripts/audit-migration.mjs لفحص ملفات SQL تلقائياً قبل الدمج'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.7 KB · Grade A' },
-      { path: 'references/lock-matrix.md', role: '2.0 KB · Rubric' },
-      { path: 'scripts/audit-migration.mjs', role: '2.8 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 3,
-    slug: 'saas-billing-hardening',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'backend',
-    tagEn: 'Stripe & Polar',
-    tagAr: 'أنظمة الدفع',
-    tokens: 759,
-    costMo: '$1.75/mo',
-    spark: [90, 82, 74, 62, 50, 42, 33, 26],
-    script: 'scripts/audit-billing.mjs',
-    ref: 'references/webhook-checklist.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/saas-billing-hardening/scripts/audit-billing.mjs ./src/billing',
-    prompt: 'Use saas-billing-hardening to verify our Stripe/Polar webhook handler raw-body HMAC signature checks, database idempotency keys, and server-side subscription entitlement guards.',
-    leadEn: 'Hardens SaaS checkout, subscription webhooks, idempotency keys, and entitlement verification across Stripe, Polar, and LemonSqueezy.',
-    leadAr: 'يحصّن ربط Stripe و Polar و LemonSqueezy ضد أخطاء تواقيع الـ Webhooks والخصم المكرر وثغرات الصلاحيات.',
-    bulletsEn: [
-      'Catches JSON-parsed bodies that break HMAC signature verification on webhook routes',
-      'Enforces persistent database idempotency tables to eliminate duplicate credit or double-charge bugs',
-      'Verifies server-side entitlement checks on protected endpoints and handles refunds/disputes cleanly',
-      'Ships with executable scripts/audit-billing.mjs for instant billing-route static analysis'
-    ],
-    bulletsAr: [
-      'يكشف أخطاء قراءة JSON قبل التحقق من توقيع HMAC للـ Webhooks',
-      'يفرض مفاتيح منع التكرار Idempotency في قاعدة البيانات لتفادي تفعيل مكرر أو خصم مزدوج',
-      'يتحقق من فحص صلاحيات المشتركين على الخادم ومعالجة الإلغاء والاسترجاع',
-      'يأتي مع سكربت scripts/audit-billing.mjs لفحص مسارات الدفع فورياً'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.8 KB · Grade A' },
-      { path: 'references/webhook-checklist.md', role: '1.5 KB · Rubric' },
-      { path: 'scripts/audit-billing.mjs', role: '2.2 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 4,
-    slug: 'api-security-stride-audit',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'security',
-    tagEn: 'OWASP API',
-    tagAr: 'أمن الـ API',
-    tokens: 695,
-    costMo: '$1.61/mo',
-    spark: [94, 86, 75, 60, 48, 36, 29, 21],
-    script: 'scripts/scan-routes.mjs',
-    ref: 'references/owasp-api-stride.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/api-security-stride-audit/scripts/scan-routes.mjs ./src/api',
-    prompt: 'Use api-security-stride-audit to run an OWASP API Top 10 and STRIDE audit across our backend routes, checking for BOLA/IDOR, mass assignment, SSRF, and missing rate limits.',
-    leadEn: 'Runs structured OWASP API Top 10 and STRIDE threat modeling across REST and GraphQL backends.',
-    leadAr: 'ينفّذ فحص OWASP API Top 10 ونمذجة تهديدات STRIDE على مسارات REST و GraphQL.',
-    bulletsEn: [
-      'Systematically audits every route for Broken Object-Level Authorization (IDOR) and tenant isolation',
-      'Detects mass-assignment body spreading, unvalidated outbound SSRF URLs, and SQL string interpolation',
-      'Enforces rate-limit tiers, strict schema validation, and non-leaking error payloads',
-      'Ships with executable scripts/scan-routes.mjs for automated endpoint scanning'
-    ],
-    bulletsAr: [
-      'يفحص كل مسار بدقة ضد ثغرات IDOR وتجاوز صلاحيات المستخدمين',
-      'يكشف حقن SQL وتمرير req.body المباشر وثغرات SSRF في الطلبات الخارجية',
-      'يفرض حدود معدل الطلبات Rate Limiting والتحقق الصارم من المدخلات',
-      'يأتي مع سكربت scripts/scan-routes.mjs لمسح مسارات الخادم تلقائياً'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.6 KB · Grade A' },
-      { path: 'references/owasp-api-stride.md', role: '1.2 KB · Rubric' },
-      { path: 'scripts/scan-routes.mjs', role: '2.2 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 5,
-    slug: 'ai-code-verification-gate',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'growth',
-    tagEn: 'Agent QA',
-    tagAr: 'جودة الكود',
-    tokens: 678,
-    costMo: '$1.57/mo',
-    spark: [88, 80, 68, 56, 44, 35, 27, 20],
-    script: 'scripts/verify-gate.mjs',
-    ref: 'references/evidence-protocol.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/ai-code-verification-gate/scripts/verify-gate.mjs .',
-    prompt: 'Apply ai-code-verification-gate before declaring this task complete: run fresh build/test verification after the final edit, inspect git diff for regressions, and report concrete exit codes.',
-    leadEn: 'Eliminates premature "I fixed it" agent claims with an evidence-first pre-completion verification protocol.',
-    leadAr: 'يوقف ادعاء الوكيل بإنهاء المهمة قبل التأكد عبر بوابة تحقق إلزامية بالأدلة بعد آخر تعديل.',
-    bulletsEn: [
-      'Requires fresh post-edit execution of test, lint, and typecheck commands before completion',
-      'Inspects staged diffs for unintended file edits, stray debug logs, and unverified assumptions',
-      'Forces structured evidence summaries with exact commands and exit codes',
-      'Ships with executable scripts/verify-gate.mjs to verify repository state deterministically'
-    ],
-    bulletsAr: [
-      'يجبر الوكيل على تشغيل الاختبارات والبناء فعلياً بعد آخر تعديل قبل إعلان الانتهاء',
-      'يراجع الفروقات في git diff لمنع التعديلات الجانبية أو بقايا الكود المؤقت',
-      'يفرض تقديم تقرير أدلة واضح بالأوامر المنفذة ونتائجها الدقيقة',
-      'يتضمن سكربت scripts/verify-gate.mjs للتحقق الآلي من جاهزية المستودع'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.5 KB · Grade A' },
-      { path: 'references/evidence-protocol.md', role: '1.1 KB · Rubric' },
-      { path: 'scripts/verify-gate.mjs', role: '1.6 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 6,
-    slug: 'chrome-extension-revenue-ship',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'growth',
-    tagEn: 'Chrome MV3',
-    tagAr: 'إضافات كروم',
-    tokens: 756,
-    costMo: '$1.75/mo',
-    spark: [89, 82, 71, 61, 49, 40, 31, 25],
-    script: 'scripts/audit-manifest.mjs',
-    ref: 'references/cws-rejection-armor.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/chrome-extension-revenue-ship/scripts/audit-manifest.mjs ./chrome-extension',
-    prompt: 'Use chrome-extension-revenue-ship to audit our Manifest V3 manifest.json permissions, service worker lifecycle, CSP rules, and Polar/Gumroad license verification flow before CWS submission.',
-    leadEn: 'Builds, audits, and packages Manifest V3 Chrome Extensions for first-pass Chrome Web Store approval and monetization.',
-    leadAr: 'يبني ويفحص إضافات كروم Manifest V3 لتجاوز مراجعة Chrome Web Store من أول مرة وربط التراخيص.',
-    bulletsEn: [
-      'Audits manifest.json for over-broad host_permissions, missing icons, and banned remote-code CSP flags',
-      'Includes CWS rejection armor covering permission justification copy and privacy disclosures',
-      'Standardizes offline-resilient Polar.sh / Gumroad license key gating inside Side Panels',
-      'Ships with executable scripts/audit-manifest.mjs that validates real MV3 folders cleanly'
-    ],
-    bulletsAr: [
-      'يفحص manifest.json ضد الصلاحيات الزائدة وأخطاء CSP المسببة للرفض',
-      'يضم دليل تبرير الصلاحيات وسياسة الخصوصية لتفادي رفض متجر كروم',
-      'يوفر نمطاً نظيفاً لتفعيل مفاتيح تراخيص Gumroad و Polar داخل الإضافة',
-      'يتضمن سكربت scripts/audit-manifest.mjs للتحقق الآلي من حزمة الإضافة'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.8 KB · Grade A' },
-      { path: 'references/cws-rejection-armor.md', role: '1.5 KB · Rubric' },
-      { path: 'scripts/audit-manifest.mjs', role: '2.7 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 7,
-    slug: 'agent-context-diet',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'growth',
-    tagEn: 'Token Ops',
-    tagAr: 'توفير التوكنز',
-    tokens: 712,
-    costMo: '$1.64/mo',
-    spark: [100, 86, 68, 52, 40, 32, 24, 18],
-    script: 'scripts/token-budget.mjs',
-    ref: 'references/progressive-disclosure.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/agent-context-diet/scripts/token-budget.mjs .',
-    prompt: 'Use agent-context-diet to profile our CLAUDE.md, AGENTS.md, Cursor rules, and SKILL.md files, then compress context bloat by 40-65% using progressive disclosure without losing precision.',
-    leadEn: 'Profiles and shrinks bloated SKILL.md, CLAUDE.md, AGENTS.md, and Cursor rules by 40–65% without losing instruction fidelity.',
-    leadAr: 'يحلّل ويضغط ملفات SKILL.md و CLAUDE.md و AGENTS.md بنسبة 40–65% لتخفيض فاتورة التوكنز ومنع تشتت الوكيل.',
-    bulletsEn: [
-      'Quantifies per-turn token overhead and projected monthly API spend across balanced and frontier tiers',
-      'Splits monolithic instruction files into lean core triggers + on-demand references/ playbooks',
-      'Strips persona filler, ASCII box art, duplicate rules, and hidden zero-width characters',
-      'Ships with executable scripts/token-budget.mjs to audit entire repos in milliseconds'
-    ],
-    bulletsAr: [
-      'يحسب استهلاك التوكنز في كل جولة والتكلفة الشهرية المتوقعة بدقة',
-      'يقسّم الملفات الضخمة إلى تعليمات أساسية خفيفة + ملفات مراجع تُحمّل عند الحاجة فقط',
-      'يزيل الحشو النصي والرسوم النصية والتكرار والأحرف المخفية دون فقدان الدقة',
-      'يتضمن سكربت scripts/token-budget.mjs لتحليل ميزانية السياق للمستودع كاملاً'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.7 KB · Grade A' },
-      { path: 'references/progressive-disclosure.md', role: '1.4 KB · Rubric' },
-      { path: 'scripts/token-budget.mjs', role: '1.7 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 8,
-    slug: 'indie-launch-growth-engine',
-    repo: 'skillanvil/pro-vault',
-    tier: 'pro',
-    group: 'growth',
-    tagEn: 'Distribution',
-    tagAr: 'التسويق والإطلاق',
-    tokens: 753,
-    costMo: '$1.74/mo',
-    spark: [85, 78, 69, 59, 49, 41, 33, 26],
-    script: 'scripts/launch-readiness.mjs',
-    ref: 'references/channel-playbooks.md',
-    command: 'npx skillanvil sync ./skills-pro && node skills-pro/indie-launch-growth-engine/scripts/launch-readiness.mjs .',
-    prompt: 'Use indie-launch-growth-engine to audit our repository launch readiness with scripts/launch-readiness.mjs and build a 14-day organic distribution plan across GitHub, Show HN, Reddit, X, and Product Hunt.',
-    leadEn: 'Orchestrates a zero-ad-spend 14-day organic launch funnel for dev tools, SaaS, and digital products.',
-    leadAr: 'يبني خطة إطلاق عضوية لـ 14 يوماً بدون إعلانات مدفوعة عبر GitHub و Show HN و Reddit و X و Product Hunt.',
-    bulletsEn: [
-      'Sequenced channel playbooks tailored for developer communities without sounding spammy',
-      'Verifies launch essentials: README value prop, license, public landing page, Privacy Policy, and OG tags',
-      'Structures Gumroad / Polar checkout messaging and technical proof hooks that convert developers',
-      'Ships with executable scripts/launch-readiness.mjs scoring repository launch readiness out of 100'
-    ],
-    bulletsAr: [
-      'خطط نشر متسلسلة مخصصة لمجتمعات المطورين بدون أسلوب إعلاني مزعج',
-      'يتحقق من جاهزية المستودع للإطلاق: README، الرخصة، صفحة الهبوط، الخصوصية، ووسوم OG',
-      'ينظم رسائل صفحات الدفع وإثبات القيمة التقنية لتحويل المطورين',
-      'يتضمن سكربت scripts/launch-readiness.mjs لقياس جاهزية الإطلاق من 100'
-    ],
-    files: [
-      { path: 'SKILL.md', role: '2.8 KB · Grade A' },
-      { path: 'references/channel-playbooks.md', role: '1.6 KB · Rubric' },
-      { path: 'scripts/launch-readiness.mjs', role: '1.7 KB · Node ESM' }
-    ]
-  },
-  {
-    rank: 9,
-    slug: 'safe-pr-checklist',
-    repo: 'skillanvil/examples',
-    tier: 'free',
-    group: 'security',
-    tagEn: 'Open Source',
-    tagAr: 'مفتوح المصدر',
-    tokens: 313,
-    costMo: '$0.72/mo',
-    spark: [72, 64, 54, 46, 38, 30, 24, 18],
-    script: null,
-    ref: 'references/checklist.md',
-    command: 'npx skillanvil audit ./examples --strict && npx skillanvil sync ./examples',
-    prompt: 'Use safe-pr-checklist from examples/safe-pr-checklist/SKILL.md to review our current git diff against main for accidental secrets, stray debug logs, and failing tests before opening a PR.',
-    leadEn: 'MIT-licensed starter skill included in the public repository to test SkillAnvil audit, sync, and pack flows.',
-    leadAr: 'سكيل مفتوح المصدر بترخيص MIT مضمّن مجاناً في المستودع العام لتجربة أوامر الفحص والمزامنة فوراً.',
-    bulletsEn: [
-      'Audits branch diffs against main for accidental credentials, .env files, and debug leftovers',
-      'Enforces pre-PR test execution and structured READY / NEEDS_FIX review summaries',
-      'Demonstrates Grade-A (100/100) progressive-disclosure SKILL.md authoring in ~313 tokens',
-      'Free MIT license — clone directly from github.com/TheGhost-s/skillanvil'
-    ],
-    bulletsAr: [
-      'يفحص فروقات الفرع قبل فتح PR لمنع تسرب المفاتيح أو ملفات .env أو بقايا التطوير',
-      'يفرض تشغيل الاختبارات وكتابة ملخص مراجعة واضح قبل الدمج',
-      'نموذج عملي لكتابة سكيل بتقييم 100/100 بوزن خفيف (~313 توكن)',
-      'مجاني بترخيص MIT مباشرة داخل مستودع TheGhost-s/skillanvil'
-    ],
-    files: [
-      { path: 'examples/safe-pr-checklist/SKILL.md', role: '1.1 KB · MIT' },
-      { path: 'examples/safe-pr-checklist/references/checklist.md', role: '0.6 KB · Rubric' }
-    ]
-  }
 ];
 
 const PRESETS = {
@@ -644,6 +374,9 @@ Re-run \`node scripts/audit-mcp.mjs\` after remediation and confirm zero critica
 };
 
 // ===== STATE =====
+let registrySkills = [];
+let registryBundles = [];
+let registryLoadFailed = false;
 let currentLang = 'en';
 let currentFilter = 'all';
 let currentSearch = '';
@@ -703,12 +436,13 @@ function renderPixelWordmark() {
   svg.setAttribute('viewBox', `0 0 ${totalW} 55`);
 }
 
-// ===== SVG SPARKLINE GENERATOR (exact skills.sh subtle monochrome curve) =====
+// ===== SVG SPARKLINE GENERATOR =====
 function buildSparklineSvg(points, uid) {
+  const pts = Array.isArray(points) && points.length >= 2 ? points : [90, 76, 62, 48, 36, 28, 22, 18];
   const w = 72;
   const h = 22;
-  const step = w / (points.length - 1);
-  const coords = points.map((v, i) => {
+  const step = w / (pts.length - 1);
+  const coords = pts.map((v, i) => {
     const px = +(i * step).toFixed(1);
     const py = +(h - (v / 100) * (h - 4) - 2).toFixed(1);
     return [px, py];
@@ -729,6 +463,48 @@ function buildSparklineSvg(points, uid) {
 
 const SEAL_SVG = `<svg class="seal-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M12 2l2.4 2.4 3.4-.5.9 3.3 3.1 1.4-.9 3.3.9 3.3-3.1 1.4-.9 3.3-3.4-.5L12 22l-2.4-2.4-3.4.5-.9-3.3-3.1-1.4.9-3.3-.9-3.3 3.1-1.4.9-3.3 3.4.5L12 2z"/><path d="m9 12 2 2 4-4"/></svg>`;
 
+// ===== DATA LOADING FROM COMPILED REGISTRY FEEDS =====
+async function loadRegistryData() {
+  try {
+    const [skillsRes, bundlesRes] = await Promise.all([
+      fetch('./data/skills.json', { cache: 'no-cache' }),
+      fetch('./data/bundles.json', { cache: 'no-cache' })
+    ]);
+    if (!skillsRes.ok || !bundlesRes.ok) {
+      throw new Error(`HTTP ${skillsRes.status}/${bundlesRes.status}`);
+    }
+    const skillsPayload = await skillsRes.json();
+    const bundlesPayload = await bundlesRes.json();
+
+    registrySkills = Array.isArray(skillsPayload.skills) ? skillsPayload.skills : [];
+    registryBundles = Array.isArray(bundlesPayload.bundles) ? bundlesPayload.bundles : [];
+    registryLoadFailed = false;
+
+    // Sync primary live bundle checkout URLs from registry/bundles.json
+    const liveVault = registryBundles.find((b) => b.id === 'security-vault' && b.status === 'live');
+    if (liveVault) {
+      if (liveVault.checkoutUrl) CHECKOUT_URL.indiePro = liveVault.checkoutUrl;
+      if (liveVault.teamCheckoutUrl) CHECKOUT_URL.teamLicense = liveVault.teamCheckoutUrl;
+    }
+
+    wireCheckoutLinks();
+    updateDynamicTabCounts();
+    renderDirectory();
+    renderUpcomingBundles();
+  } catch (err) {
+    registryLoadFailed = true;
+    renderDirectory();
+  }
+}
+
+function updateDynamicTabCounts() {
+  const total = registrySkills.length;
+  const allTabs = document.querySelectorAll('[data-i18n="tab_all"]');
+  allTabs.forEach((el) => {
+    el.textContent = currentLang === 'ar' ? `الكل (${total})` : `All Skills (${total})`;
+  });
+}
+
 // ===== CHECKOUT HYDRATION =====
 function wireCheckoutLinks() {
   document.querySelectorAll('[data-checkout]').forEach((link) => {
@@ -737,6 +513,57 @@ function wireCheckoutLinks() {
       link.setAttribute('href', CHECKOUT_URL[key]);
     }
   });
+}
+
+// ===== UPCOMING BUNDLES (Multi-bundle ecosystem preview, no Discussions link) =====
+function renderUpcomingBundles() {
+  const mount = document.getElementById('upcoming-bundles');
+  if (!mount) return;
+
+  const upcoming = registryBundles.filter((b) => b.status === 'coming_soon');
+  mount.innerHTML = '';
+  if (upcoming.length === 0) return;
+
+  const lang = currentLang;
+  for (const bundle of upcoming) {
+    const article = document.createElement('article');
+    article.className = 'upcoming-card';
+    article.dataset.bundleId = bundle.id;
+
+    const badgeText = bundle.badge?.[lang] || I18N[lang].coming_soon_pill;
+    const titleText = bundle.name?.[lang] || bundle.id;
+    const taglineText = bundle.tagline?.[lang] || '';
+    const features = (bundle.features?.[lang] || []).slice(0, 3);
+    const soonText = lang === 'ar'
+      ? `${I18N.ar.coming_soon_pill} · \u2066$${bundle.priceUsd}\u2069`
+      : `${I18N.en.coming_soon_pill} · $${bundle.priceUsd}`;
+
+    const metaDiv = document.createElement('div');
+    metaDiv.className = 'upcoming-meta';
+    const kicker = document.createElement('p');
+    kicker.className = 'tier-kicker mono';
+    kicker.textContent = badgeText;
+    const heading = document.createElement('h3');
+    heading.textContent = titleText;
+    const desc = document.createElement('p');
+    desc.textContent = taglineText;
+    metaDiv.append(kicker, heading, desc);
+
+    const ul = document.createElement('ul');
+    ul.className = 'upcoming-features';
+    for (const feat of features) {
+      const li = document.createElement('li');
+      li.textContent = feat;
+      ul.appendChild(li);
+    }
+
+    const pill = document.createElement('span');
+    pill.className = 'soon-pill mono';
+    pill.textContent = soonText;
+
+    article.append(metaDiv, ul, pill);
+    mount.appendChild(article);
+  }
 }
 
 // ===== DETERMINISTIC CLIENT-SIDE AUDITOR & COMPRESSOR =====
@@ -796,7 +623,6 @@ function auditSkillText(text) {
   const verdict = hasFail || score < 60 ? 'FAIL' : findings.length > 0 ? 'WARN' : 'PASS';
   const grade = score >= 92 && !hasFail ? 'A' : score >= 80 && !hasFail ? 'B' : score >= 65 ? 'C' : score >= 45 ? 'D' : 'F';
 
-  // Estimated monthly token spend at 60 turns/day × 22 workdays
   const monthlyM = (tokens * 1320) / 1_000_000;
   return {
     score,
@@ -818,7 +644,6 @@ function compressSkillText(text) {
     .replace(/^.*(?:world-class|10x|ninja|rockstar|legendary expert).*$\r?\n?/gim, '')
     .replace(/\r\n/g, '\n');
 
-  // Deduplicate repeated boilerplate lines while preserving order
   const seen = new Set();
   const lines = [];
   for (const line of out.split('\n')) {
@@ -840,13 +665,25 @@ function compressSkillText(text) {
 // ===== RENDER DIRECTORY TABLE =====
 function getFilteredSkills() {
   const q = currentSearch.trim().toLowerCase();
-  return DIRECTORY_SKILLS.filter((s) => {
-    if (currentFilter === 'pro' && s.tier !== 'pro') return false;
-    if (currentFilter === 'free' && s.tier !== 'free') return false;
-    if (['security', 'backend', 'growth'].includes(currentFilter) && s.group !== currentFilter) return false;
+  return registrySkills.filter((s) => {
+    if (currentFilter === 'free' && s.access !== 'free') return false;
+    if (currentFilter.startsWith('bundle:')) {
+      const targetBundle = currentFilter.slice('bundle:'.length);
+      if (s.bundleId !== targetBundle) return false;
+    } else if (['security', 'backend', 'growth', 'design', 'devops'].includes(currentFilter)) {
+      if (s.category !== currentFilter) return false;
+    }
     if (!q) return true;
     const hay = [
-      s.slug, s.repo, s.tagEn, s.tagAr, s.script || '', s.leadEn, s.leadAr
+      s.slug,
+      s.author?.repo || '',
+      s.license || '',
+      s.provenanceTier || '',
+      s.summary?.en?.tag || '',
+      s.summary?.ar?.tag || '',
+      s.summary?.en?.lead || '',
+      s.summary?.ar?.lead || '',
+      ...(s.files || []).map((f) => f.path)
     ].join(' ').toLowerCase();
     return hay.includes(q);
   });
@@ -858,8 +695,17 @@ function renderDirectory() {
   const countEl = document.getElementById('dir-count-label');
   if (!list) return;
 
-  const items = getFilteredSkills();
   list.innerHTML = '';
+
+  if (registryLoadFailed) {
+    if (empty) {
+      empty.textContent = I18N[currentLang].dir_load_error;
+      empty.hidden = false;
+    }
+    return;
+  }
+
+  const items = getFilteredSkills();
 
   if (countEl) {
     countEl.textContent = currentLang === 'ar'
@@ -868,43 +714,52 @@ function renderDirectory() {
   }
 
   if (items.length === 0) {
-    if (empty) empty.hidden = false;
+    if (empty) {
+      empty.textContent = currentFilter === 'bundle:design-ui-polish'
+        ? I18N[currentLang].dir_coming_soon
+        : I18N[currentLang].dir_empty;
+      empty.hidden = false;
+    }
     return;
   }
   if (empty) empty.hidden = true;
 
   for (const skill of items) {
     const li = document.createElement('li');
-    const tag = currentLang === 'ar' ? skill.tagAr : skill.tagEn;
-    const accessLabel = skill.tier === 'free'
-      ? 'MIT Free'
-      : '$19 Vault';
+    const summary = skill.summary?.[currentLang] || skill.summary?.en;
+    const tag = summary?.tag || skill.category;
+    const accessLabel = skill.access === 'free'
+      ? `${skill.license} Free`
+      : `$${skill.bundlePriceUsd || 19} Vault`;
+    const score = skill.audit?.score ?? 100;
+    const verdict = skill.audit?.verdict || 'PASS';
+    const tokens = skill.audit?.tokens ?? 0;
 
     const btn = document.createElement('button');
     btn.type = 'button';
     btn.className = 'lb-row-btn';
     btn.dataset.slug = skill.slug;
-    btn.setAttribute('aria-label', `${skill.slug} — ${tag}, Grade A 100/100`);
+    btn.setAttribute('aria-label', `${skill.slug} — ${tag}, ${skill.provenanceTier}, ${verdict} ${score}/100`);
 
     btn.innerHTML = `
       <span class="lb-rank mono">${skill.rank}</span>
       <span class="lb-skill-cell">
         <span class="lb-skill-name">${skill.slug}</span>
         <span class="lb-skill-meta">
-          <span class="lb-repo mono">${skill.repo}</span>
-          <span class="lb-tag">· ${tag}</span>
+          <span class="lb-repo mono">${skill.author?.repo || 'TheGhost-s/skillanvil'}</span>
+          <span class="lb-tag">· ${tag} · <span class="mono">${skill.provenanceTier}</span></span>
         </span>
       </span>
       <span class="lb-budget-cell">
         ${buildSparklineSvg(skill.spark, skill.slug)}
-        <span class="lb-tok mono">~${skill.tokens} tok</span>
+        <span class="lb-tok mono">~${tokens} tok</span>
       </span>
       <span class="lb-audit-cell">
         ${SEAL_SVG}
-        <span class="audit-pill mono">PASS 100</span>
+        <span class="audit-pill mono">${verdict} ${score}</span>
       </span>
       <span class="lb-tier-cell mono">
-        <span class="${skill.tier === 'free' ? '' : 'lb-tier-pill'}">${accessLabel}</span>
+        <span class="${skill.access === 'free' ? '' : 'lb-tier-pill'}">${accessLabel}</span>
       </span>
     `;
 
@@ -914,7 +769,7 @@ function renderDirectory() {
   }
 }
 
-// ===== 2-COLUMN SKILL DETAIL MODAL (skills.sh detail page anatomy) =====
+// ===== 2-COLUMN SKILL DETAIL MODAL + TRANSPARENT TRUST CARD =====
 function renderInstallSnippet() {
   if (!currentDetailSkill) return;
   const codeEl = document.getElementById('dialog-install-code');
@@ -923,7 +778,7 @@ function renderInstallSnippet() {
 
   if (currentInstallMode === 'command') {
     prefixEl.textContent = '$';
-    codeEl.textContent = currentDetailSkill.command;
+    codeEl.textContent = currentDetailSkill.installCommand;
   } else {
     prefixEl.textContent = '>';
     codeEl.textContent = currentDetailSkill.prompt;
@@ -939,62 +794,148 @@ function openSkillDialog(skill) {
   const title = document.getElementById('dialog-title');
   const topicPill = document.getElementById('dialog-topic-pill');
   const tierPill = document.getElementById('dialog-tier-pill');
+  const licensePill = document.getElementById('dialog-license-pill');
   const lead = document.getElementById('dialog-summary-lead');
   const bulletsEl = document.getElementById('dialog-summary-list');
   const filesEl = document.getElementById('dialog-files-list');
+  const scoreValEl = document.getElementById('dialog-score-val');
   const sparkEl = document.getElementById('dialog-sparkline');
+  const provenanceEl = document.getElementById('dialog-provenance');
+  const capsEl = document.getElementById('dialog-capabilities');
   const tokensEl = document.getElementById('dialog-tokens');
+  const repoTextEl = document.getElementById('dialog-repo-text');
   const auditsEl = document.getElementById('dialog-audits-list');
+  const advisoryEl = document.getElementById('dialog-advisory');
   const ctaEl = document.getElementById('dialog-cta');
 
   const isAr = currentLang === 'ar';
-  crumb.textContent = `skills / ${skill.repo} / ${skill.slug}`;
-  title.textContent = skill.slug;
-  topicPill.textContent = isAr ? skill.tagAr : skill.tagEn;
-  tierPill.textContent = skill.tier === 'free' ? 'MIT Open Source' : 'Pro Vault ($19)';
+  const summary = skill.summary?.[currentLang] || skill.summary?.en;
+  const repoLabel = skill.author?.repo || 'TheGhost-s/skillanvil';
 
-  lead.textContent = isAr ? skill.leadAr : skill.leadEn;
+  crumb.textContent = `skills / ${repoLabel} / ${skill.slug}`;
+  title.textContent = skill.slug;
+  topicPill.textContent = summary?.tag || skill.category;
+  tierPill.textContent = skill.access === 'free'
+    ? (isAr ? 'مجاني · مفتوح المصدر' : 'Free · Open Source')
+    : `Pro Vault ($${skill.bundlePriceUsd || 19})`;
+  if (licensePill) licensePill.textContent = skill.license;
+
+  lead.textContent = summary?.lead || '';
   bulletsEl.innerHTML = '';
-  for (const b of (isAr ? skill.bulletsAr : skill.bulletsEn)) {
+  for (const b of (summary?.bullets || [])) {
     const li = document.createElement('li');
     li.textContent = b;
     bulletsEl.appendChild(li);
   }
 
   filesEl.innerHTML = '';
-  for (const f of skill.files) {
+  for (const f of (skill.files || [])) {
     const li = document.createElement('li');
-    li.innerHTML = `<span>${f.path}</span><span class="file-role">${f.role}</span>`;
+    const pathSpan = document.createElement('span');
+    pathSpan.textContent = f.path;
+    const roleSpan = document.createElement('span');
+    roleSpan.className = 'file-role';
+    roleSpan.textContent = f.role;
+    li.append(pathSpan, roleSpan);
     filesEl.appendChild(li);
   }
 
+  if (scoreValEl) scoreValEl.textContent = `${skill.audit?.score ?? 100}/100`;
   sparkEl.innerHTML = buildSparklineSvg(skill.spark, `dlg-${skill.slug}`);
-  tokensEl.textContent = `~${skill.tokens} tok · ${skill.costMo}`;
+
+  // Transparent Trust Card: Provenance Tier
+  if (provenanceEl) {
+    provenanceEl.textContent = PROVENANCE_LABELS[currentLang][skill.provenanceTier] || skill.provenanceTier;
+  }
+
+  // Transparent Trust Card: Deterministic Capabilities Matrix
+  if (capsEl && skill.capabilities) {
+    const capDict = CAPABILITY_LABELS[currentLang];
+    capsEl.innerHTML = '';
+    for (const key of ['promptOnly', 'hasScripts', 'networkAccess', 'usesMcp']) {
+      const val = Boolean(skill.capabilities[key]);
+      const chip = document.createElement('span');
+      chip.className = `cap-chip${val ? ' is-active' : ''}`;
+      const labelSpan = document.createElement('span');
+      labelSpan.textContent = capDict[key];
+      const valStrong = document.createElement('strong');
+      valStrong.textContent = val ? capDict.yes : capDict.no;
+      chip.append(labelSpan, valStrong);
+      capsEl.appendChild(chip);
+    }
+  }
+
+  const monthlyCost = typeof skill.audit?.monthlyCostUsd === 'number'
+    ? `$${skill.audit.monthlyCostUsd.toFixed(2)}/mo`
+    : '$0.00/mo';
+  tokensEl.textContent = `~${skill.audit?.tokens ?? 0} tok · ${monthlyCost}`;
+
+  if (repoTextEl) {
+    if (skill.source?.repoUrl && skill.source?.commit_sha) {
+      const pinnedUrl = `${skill.source.repoUrl}/tree/${skill.source.commit_sha}/${skill.source.skillDir}`;
+      repoTextEl.innerHTML = '';
+      const a = document.createElement('a');
+      a.href = pinnedUrl;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+      a.textContent = `${repoLabel}@${skill.source.commit_sha.slice(0, 7)}`;
+      repoTextEl.appendChild(a);
+    } else {
+      repoTextEl.textContent = 'TheGhost-s/skillanvil';
+    }
+  }
 
   const auditLabels = isAr
-    ? ['سلاسل التوريد و Unicode', 'بوابة حقن الأوامر', 'ضغط ميزانية التوكنز', skill.script ? 'سكربت تشغيل فعلي' : 'بنية SKILL.md']
-    : ['Supply-Chain & Unicode', 'Prompt Injection Gate', 'Context Token Diet', skill.script ? 'Executable Script' : 'Spec Compliance'];
+    ? [
+        'سلاسل التوريد و Unicode',
+        'بوابة حقن الأوامر',
+        'ضغط ميزانية التوكنز',
+        skill.capabilities?.hasScripts ? 'مراجعة السكربتات التنفيذية' : 'بنية SKILL.md المعيارية'
+      ]
+    : [
+        'Supply-Chain & Unicode',
+        'Prompt Injection Gate',
+        'Context Token Diet',
+        skill.capabilities?.hasScripts ? 'Executable Script Review' : 'Spec Compliance'
+      ];
 
   auditsEl.innerHTML = '';
   for (const label of auditLabels) {
     const li = document.createElement('li');
     li.className = 'audit-row';
-    li.innerHTML = `<span>${label}</span><span class="audit-pill mono">PASS</span>`;
+    li.innerHTML = `<span>${label}</span><span class="audit-pill mono">${skill.audit?.verdict || 'PASS'}</span>`;
     auditsEl.appendChild(li);
   }
 
-  // Update CTA cleanly for MIT vs Pro Vault
-  if (skill.tier === 'free') {
+  // Transparent Advisory Disclaimer (no blind "100% Safe" claims)
+  if (advisoryEl) {
+    if (skill.access === 'free' && skill.source?.commit_sha) {
+      const shortSha = skill.source.commit_sha.slice(0, 7);
+      const commitUrl = `${skill.source.repoUrl}/commit/${skill.source.commit_sha}`;
+      advisoryEl.innerHTML = isAr
+        ? `تدقيق آلي استرشادي للالتزام المثبّت <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="mono" dir="ltr">${shortSha}</a>.`
+        : `Automated audit advisory for pinned commit <a href="${commitUrl}" target="_blank" rel="noopener noreferrer" class="mono">${shortSha}</a>.`;
+    } else {
+      const bundle = registryBundles.find((b) => b.id === skill.bundleId);
+      const rel = bundle?.releaseVersion || '1.0.0';
+      const shortHash = (skill.audit?.sha256_tree_hash || '').slice(0, 7);
+      advisoryEl.textContent = isAr
+        ? `مراجعة بشرية وفحص سكربتات استرشادي للإصدار \u2066v${rel}\u2069 (\u2066SHA-256: ${shortHash}\u2069).`
+        : `Human + script review advisory for release v${rel} (SHA-256: ${shortHash}).`;
+    }
+  }
+
+  // Update CTA cleanly for free pinned commit vs paid Pro Vault
+  if (skill.access === 'free' && skill.source?.repoUrl && skill.source?.commit_sha) {
     ctaEl.removeAttribute('data-checkout');
-    ctaEl.setAttribute('href', 'https://github.com/TheGhost-s/skillanvil/tree/main/examples/safe-pr-checklist');
+    ctaEl.setAttribute('href', `${skill.source.repoUrl}/tree/${skill.source.commit_sha}/${skill.source.skillDir}`);
     ctaEl.textContent = I18N[currentLang].dialog_clone_mit;
   } else {
     ctaEl.dataset.checkout = 'indiePro';
-    ctaEl.setAttribute('href', CHECKOUT_URL.indiePro);
+    ctaEl.setAttribute('href', skill.checkoutUrl || CHECKOUT_URL.indiePro);
     ctaEl.textContent = I18N[currentLang].dialog_unlock;
   }
 
-  // Reset Command | Prompt tabs
   document.querySelectorAll('[data-install-mode]').forEach((t) => {
     t.setAttribute('aria-selected', String(t.dataset.installMode === 'command'));
   });
@@ -1045,7 +986,7 @@ function runWorkbenchAudit() {
         </div>
         <p class="finding-msg">${currentLang === 'ar'
           ? 'نجح السكيل في جميع الفحوصات الأمنية وفحوصات التوكنز بتقييم Grade A (100/100).'
-          : 'Zero security or bloat findings. Ready for multi-agent sync and production use.'}</p>
+          : 'Zero security or bloat findings. Advisory check passed for multi-agent sync.'}</p>
       `;
       listEl.appendChild(li);
     } else {
@@ -1091,7 +1032,9 @@ function applyLanguage(lang) {
 
   updateThemeButtonLabel();
   updateCycleToggleLabel();
+  if (registrySkills.length > 0) updateDynamicTabCounts();
   renderDirectory();
+  renderUpcomingBundles();
   runWorkbenchAudit();
 
   try { localStorage.setItem('skillanvil_lang', lang); } catch (e) {}
@@ -1169,7 +1112,6 @@ function setupNavDrawer() {
   if (closeBtn) closeBtn.addEventListener('click', closeDrawer);
   drawer.addEventListener('close', () => openBtn.setAttribute('aria-expanded', 'false'));
 
-  // Light-dismiss backdrop fallback
   drawer.addEventListener('click', (e) => {
     if (e.target === drawer) closeDrawer();
   });
@@ -1210,13 +1152,11 @@ document.addEventListener('DOMContentLoaded', () => {
   wireCheckoutLinks();
   setupNavDrawer();
 
-  // Language & Theme toggles
   document.getElementById('lang-toggle')?.addEventListener('click', () => {
     applyLanguage(currentLang === 'en' ? 'ar' : 'en');
   });
   document.getElementById('theme-toggle')?.addEventListener('click', toggleTheme);
 
-  // Hero CLI copy + pause toggle
   document.getElementById('copy-cli-btn')?.addEventListener('click', (e) => {
     const cmd = document.getElementById('hero-cli-code')?.textContent || HERO_COMMANDS[0];
     copyTextWithFeedback(cmd, e.currentTarget);
@@ -1227,7 +1167,6 @@ document.addEventListener('DOMContentLoaded', () => {
   });
   startCliCycle();
 
-  // Search input + '/' keyboard shortcut (exact skills.sh UX)
   const searchInput = document.getElementById('skills-search-input');
   searchInput?.addEventListener('input', (e) => {
     currentSearch = e.target.value;
@@ -1248,7 +1187,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Directory category filter tabs
   const dirTabs = Array.from(document.querySelectorAll('#dir-tablist [role="tab"]'));
   const selectDirFilter = (filter) => {
     currentFilter = filter;
@@ -1266,12 +1204,10 @@ document.addEventListener('DOMContentLoaded', () => {
     tab.addEventListener('click', () => selectDirFilter(tab.dataset.filter));
   });
 
-  // Footer filter jump links
   document.querySelectorAll('[data-filter-jump]').forEach((link) => {
     link.addEventListener('click', () => selectDirFilter(link.dataset.filterJump));
   });
 
-  // Skill Detail Modal: Command | Prompt toggle + Copy + Backdrop dismiss fallback
   document.querySelectorAll('[data-install-mode]').forEach((tab) => {
     tab.addEventListener('click', () => {
       currentInstallMode = tab.dataset.installMode;
@@ -1292,7 +1228,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (e.target === skillDialog) skillDialog.close();
   });
 
-  // Workbench presets, live audit, Context Diet & Copy Clean
   const skillInput = document.getElementById('skill-input');
   const compressBanner = document.getElementById('compress-banner');
   const presetTabs = Array.from(document.querySelectorAll('.preset-tab'));
@@ -1336,7 +1271,6 @@ document.addEventListener('DOMContentLoaded', () => {
     setTimeout(() => { btn.textContent = orig; }, 1400);
   });
 
-  // Restore saved language (default English) & load initial preset
   let savedLang = 'en';
   try {
     const stored = localStorage.getItem('skillanvil_lang');
@@ -1345,4 +1279,5 @@ document.addEventListener('DOMContentLoaded', () => {
 
   loadPreset('malicious');
   applyLanguage(savedLang);
+  loadRegistryData();
 });

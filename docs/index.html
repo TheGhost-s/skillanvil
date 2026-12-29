@@ -241,6 +241,7 @@
       <div class="shell">
         <div class="dir-head">
           <p class="kicker mono" data-i18n="dir_kicker">VERIFIED SKILLS DIRECTORY</p>
+          <a href="https://github.com/TheGhost-s/skillanvil/issues/new?template=submit-skill.yml" class="util-btn submit-skill-btn mono" target="_blank" rel="noopener noreferrer" data-i18n="submit_skill_btn">+ Submit a Skill</a>
         </div>
 
         <!-- Minimalist bottom-border-only search bar with / shortcut -->
@@ -258,8 +259,9 @@
         <div class="dir-tabs-bar">
           <div id="dir-tablist" class="dir-tablist scroller" role="tablist" aria-label="Filter skills by category">
             <button type="button" role="tab" class="dir-tab mono" data-filter="all" aria-selected="true" data-i18n="tab_all">All Skills (9)</button>
-            <button type="button" role="tab" class="dir-tab mono" data-filter="pro" aria-selected="false" data-i18n="tab_pro">Pro Vault ($19)</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="bundle:security-vault" aria-selected="false" data-i18n="tab_pro">Pro Vault ($19)</button>
             <button type="button" role="tab" class="dir-tab mono" data-filter="free" aria-selected="false" data-i18n="tab_free">Open Source (MIT)</button>
+            <button type="button" role="tab" class="dir-tab mono" data-filter="bundle:design-ui-polish" aria-selected="false" data-i18n="tab_design_soon">Design &amp; UI (Soon)</button>
             <button type="button" role="tab" class="dir-tab mono" data-filter="security" aria-selected="false" data-i18n="tab_security">Security</button>
             <button type="button" role="tab" class="dir-tab mono" data-filter="backend" aria-selected="false" data-i18n="tab_backend">Backend &amp; Billing</button>
             <button type="button" role="tab" class="dir-tab mono" data-filter="growth" aria-selected="false" data-i18n="tab_growth">Quality &amp; Growth</button>
@@ -282,7 +284,7 @@
           <p id="leaderboard-empty" class="lb-empty mono" hidden data-i18n="dir_empty">No matching skills found. Try clearing your search query.</p>
 
           <!-- skills.sh-style cluster footer action row -->
-          <a href="#pricing" class="lb-bundle-row mono" data-checkout="indiePro" target="_blank" rel="noopener noreferrer">
+          <a id="lb-bundle-cta" href="#pricing" class="lb-bundle-row mono" data-checkout="indiePro" target="_blank" rel="noopener noreferrer">
             <span class="lb-bundle-text" data-i18n="bundle_row">+ Unlock all 8 Pro Vault skills + executable scripts + Chrome Extension license ($19 one-time)</span>
             <span class="lb-bundle-arrow" aria-hidden="true">→</span>
           </a>
@@ -445,6 +447,9 @@
             <a href="#pricing" class="btn btn-secondary btn-full" data-checkout="teamLicense" target="_blank" rel="noopener noreferrer" data-i18n="t3_cta">Get Team License ($129)</a>
           </article>
         </div>
+
+        <!-- Upcoming Multi-Bundle Preview (hydrated from docs/data/bundles.json) -->
+        <div id="upcoming-bundles" class="upcoming-bundles" aria-label="Upcoming Pro bundles"></div>
       </div>
     </section>
 
@@ -459,19 +464,19 @@
         <div class="faq-list">
           <details name="faq" open>
             <summary data-i18n="faq1_q">Which AI coding agents are supported?</summary>
-            <p data-i18n="faq1_a">All 8 Pro Skills and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.</p>
+            <p data-i18n="faq1_a">All Pro Skills, community skills, and the SkillAnvil sync compiler work out of the box with Google Antigravity (.agents/skills), Claude Code (.claude/skills), Cursor (.cursor/rules/*.mdc), OpenAI Codex (AGENTS.md), Windsurf, and GitHub Copilot.</p>
           </details>
           <details name="faq">
             <summary data-i18n="faq2_q">Does the live scanner or Chrome Extension upload my code?</summary>
             <p data-i18n="faq2_a">Never. Both the web scanner on this page and the Chrome Extension run 100% locally inside your browser with zero external telemetry or API calls.</p>
           </details>
           <details name="faq">
-            <summary data-i18n="faq3_q">How are the Pro Skills delivered after purchase?</summary>
-            <p data-i18n="faq3_a">Immediately after checkout, you receive a SHA-256 verified ZIP archive containing all 8 skill folders (SKILL.md + references + executable scripts) plus your Pro Extension license key.</p>
+            <summary data-i18n="faq3_q">How are community skills audited and pinned?</summary>
+            <p data-i18n="faq3_a">Every free community skill must carry an OSI license and an immutable 40-character Git commit SHA plus SHA-256 tree hash. Isolated CI audits the pinned tree with zero untrusted code execution; if upstream commits change, the audit must be re-verified.</p>
           </details>
           <details name="faq">
             <summary data-i18n="faq4_q">How much does the Pro Vault save compared to solo skills?</summary>
-            <p data-i18n="faq4_a">Individual skills carry $12–$19 solo value ($118 combined). The $19 Pro Vault launch bundle unlocks all 8 skills plus the Pro Chrome Extension license — saving over 80%.</p>
+            <p data-i18n="faq4_a">Individual skills carry $12–$19 solo value ($118 combined). The $19 Pro Vault launch bundle unlocks all 8 original skills plus the Pro Chrome Extension license — saving over 80%.</p>
           </details>
         </div>
       </div>
@@ -486,8 +491,9 @@
           <h3 class="mono" data-i18n="ft_browse">DIRECTORY</h3>
           <ul>
             <li><a href="#directory" data-filter-jump="all" data-i18n="tab_all">All Skills (9)</a></li>
-            <li><a href="#directory" data-filter-jump="pro" data-i18n="tab_pro">Pro Vault ($19)</a></li>
+            <li><a href="#directory" data-filter-jump="bundle:security-vault" data-i18n="tab_pro">Pro Vault ($19)</a></li>
             <li><a href="#directory" data-filter-jump="free" data-i18n="tab_free">Open Source (MIT)</a></li>
+            <li><a href="https://github.com/TheGhost-s/skillanvil/issues/new?template=submit-skill.yml" target="_blank" rel="noopener noreferrer" data-i18n="submit_skill_plain">Submit a Skill</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -496,6 +502,7 @@
             <li><a href="#directory" data-filter-jump="security" data-i18n="tab_security">Security</a></li>
             <li><a href="#directory" data-filter-jump="backend" data-i18n="tab_backend">Backend &amp; Billing</a></li>
             <li><a href="#directory" data-filter-jump="growth" data-i18n="tab_growth">Quality &amp; Growth</a></li>
+            <li><a href="#directory" data-filter-jump="bundle:design-ui-polish" data-i18n="tab_design_soon">Design &amp; UI (Soon)</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -513,6 +520,7 @@
             <li><a href="#audits" data-i18n="nav_audits">Live Audits</a></li>
             <li><a href="#ecosystem" data-i18n="p2_title">6-Agent Sync CLI</a></li>
             <li><a href="#ecosystem" data-i18n="p3_title">Chrome Extension</a></li>
+            <li><a href=".well-known/skills/index.json" target="_blank" rel="noopener noreferrer" class="mono">.well-known/skills</a></li>
           </ul>
         </div>
         <div class="footer-col">
@@ -534,7 +542,7 @@
     </div>
   </footer>
 
-  <!-- skills.sh-STYLE 2-COLUMN SKILL DETAIL MODAL -->
+  <!-- skills.sh-STYLE 2-COLUMN SKILL DETAIL MODAL + TRANSPARENT TRUST CARD -->
   <dialog id="skill-dialog" class="skill-dialog" closedby="any" aria-labelledby="dialog-title">
     <div class="dialog-shell">
       <div class="dialog-topbar">
@@ -552,6 +560,7 @@
             <div class="dialog-pills">
               <span id="dialog-topic-pill" class="topic-pill mono">Security</span>
               <span id="dialog-tier-pill" class="topic-pill mono">Pro Vault ($19)</span>
+              <span id="dialog-license-pill" class="topic-pill mono">Commercial</span>
             </div>
           </div>
 
@@ -592,12 +601,22 @@
           </section>
         </div>
 
-        <!-- Right Metadata & Security Audits Sidebar (exact skills.sh detail sidebar) -->
-        <aside class="dialog-sidebar" aria-label="Skill telemetry and security audits">
+        <!-- Right Transparent Trust Card Sidebar -->
+        <aside class="dialog-sidebar" aria-label="Skill telemetry, provenance, and security audits">
           <div class="side-stat">
             <span class="kicker mono" data-i18n="dlg_score">AUDIT SCORE</span>
-            <div class="side-big-val mono" dir="ltr">100/100</div>
+            <div id="dialog-score-val" class="side-big-val mono" dir="ltr">100/100</div>
             <div id="dialog-sparkline" class="side-spark" aria-hidden="true"></div>
+          </div>
+
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_provenance">PROVENANCE TIER</span>
+            <span id="dialog-provenance" class="provenance-pill mono">T3 · Human + Script Review</span>
+          </div>
+
+          <div class="side-stat">
+            <span class="kicker mono" data-i18n="dlg_capabilities">CAPABILITIES</span>
+            <div id="dialog-capabilities" class="cap-grid"></div>
           </div>
 
           <div class="side-stat">
@@ -612,13 +631,14 @@
                 <path d="M12 2l2.4 2.4 3.4-.5.9 3.3 3.1 1.4-.9 3.3.9 3.3-3.1 1.4-.9 3.3-3.4-.5L12 22l-2.4-2.4-3.4.5-.9-3.3-3.1-1.4.9-3.3-.9-3.3 3.1-1.4.9-3.3 3.4.5L12 2z"/>
                 <path d="m9 12 2 2 4-4"/>
               </svg>
-              <span>TheGhost-s/skillanvil</span>
+              <span id="dialog-repo-text">TheGhost-s/skillanvil</span>
             </p>
           </div>
 
           <div class="side-stat">
             <span class="kicker mono" data-i18n="dlg_audits">SECURITY AUDITS</span>
             <ul id="dialog-audits-list" class="audit-rows"></ul>
+            <p id="dialog-advisory" class="advisory-note"></p>
           </div>
 
           <div class="side-cta-wrap">

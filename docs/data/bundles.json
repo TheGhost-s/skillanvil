@@ -1,0 +1,89 @@
+{
+  "schemaVersion": "1.0.0",
+  "bundles": [
+    {
+      "id": "security-vault",
+      "slug": "security-vault",
+      "status": "live",
+      "featured": true,
+      "priceUsd": 19,
+      "teamPriceUsd": 129,
+      "compareAtUsd": 118,
+      "billing": "one-time",
+      "checkoutUrl": "https://zaedsafy.gumroad.com/l/ixaukh",
+      "teamCheckoutUrl": "https://zaedsafy.gumroad.com/l/ixaukh",
+      "waitlistUrl": null,
+      "releaseVersion": "1.0.0",
+      "releaseSha256": "d91f4a4a390f079f7980ccaa077be129ef3175a5357d2c7a7288d04fcc5a87e5",
+      "badge": {
+        "en": "MOST POPULAR · LAUNCH PRICE",
+        "ar": "الأكثر طلباً · سعر الإطلاق"
+      },
+      "name": {
+        "en": "Indie Builder Pro Vault",
+        "ar": "حزمة Indie Builder Pro Vault"
+      },
+      "tagline": {
+        "en": "All 8 audited Grade-A Pro Skills + executable Node.js scripts + Pro Chrome Extension license.",
+        "ar": "جميع الـ 8 سكيلز الاحترافية بتقييم Grade A + سكربتات Node.js الفعلية + ترخيص إضافة كروم."
+      },
+      "features": {
+        "en": [
+          "All 8 Grade-A Pro Skills (24 files: SKILL.md + references + scripts)",
+          "MCP Server Security & Tool-Poisoning Auditor included",
+          "Postgres Migrations, Stripe/Polar Billing, STRIDE API & Context Diet",
+          "Pro Chrome Extension License Key + lifetime v1.x updates"
+        ],
+        "ar": [
+          "8 سكيلز مدققة (24 ملفاً: SKILL.md + مراجع + سكربتات)",
+          "تشمل سكيل تأمين خوادم MCP ضد تسميم الأدوات",
+          "هجرة Postgres بدون توقف + تأمين Stripe/Polar + فحص API STRIDE",
+          "مفتاح ترخيص Pro لإضافة كروم + تحديثات v1.x مدى الحياة"
+        ]
+      },
+      "skillCount": 8
+    },
+    {
+      "id": "design-ui-polish",
+      "slug": "design-ui-polish",
+      "status": "coming_soon",
+      "featured": false,
+      "priceUsd": 29,
+      "teamPriceUsd": null,
+      "compareAtUsd": null,
+      "billing": "one-time",
+      "checkoutUrl": null,
+      "teamCheckoutUrl": null,
+      "waitlistUrl": null,
+      "releaseVersion": "0.1.0-planned",
+      "releaseSha256": null,
+      "badge": {
+        "en": "COMING SOON · NEXT BUNDLE",
+        "ar": "قريباً · الحزمة القادمة"
+      },
+      "name": {
+        "en": "Design & UI Polish Pack",
+        "ar": "حزمة التصميم وواجهات UI"
+      },
+      "tagline": {
+        "en": "100% original responsive layout gates, RTL Bidi armor, WCAG contrast checks, and CSS token auditors.",
+        "ar": "سكيلز أصلية 100% لبوابات التجاوب وتحصين RTL وفحص تباين WCAG وتدقيق متغيرات CSS."
+      },
+      "features": {
+        "en": [
+          "Container-query responsive audit & 320px–2560px overflow gate",
+          "Arabic/Hebrew RTL Bidi isolation & typography linter",
+          "Accessible native <dialog>, tabs & focus-management verifier",
+          "Zero-dependency Node.js design-token & contrast checker scripts"
+        ],
+        "ar": [
+          "فحص التجاوب بالـ Container Queries ومنع التجاوز من 320px إلى 2560px",
+          "مدقّق عزل النصوص المختلطة RTL وخطوط الواجهات العربية",
+          "فاحص إتاحة الوصول للنوافذ والتبويبات وإدارة التركيز",
+          "سكربتات Node.js بلا اعتماديات لفحص التباين ومتغيرات التصميم"
+        ]
+      },
+      "skillCount": 0
+    }
+  ]
+}

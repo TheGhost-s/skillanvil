@@ -1966,6 +1966,164 @@
     padding-block-start: 0.5rem;
   }
 
+  /* ===== REGISTRY ECOSYSTEM EXTENSIONS (Submit, Upcoming Bundles, Trust Card) ===== */
+  .dir-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.65rem 1rem;
+  }
+
+  .submit-skill-btn {
+    min-block-size: max(32px, var(--target-size));
+    padding: 0.25rem 0.7rem;
+    font-size: 0.75rem;
+  }
+
+  .upcoming-bundles {
+    margin-block-start: 1.25rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  .upcoming-card {
+    background: var(--surface);
+    border: 1px dashed var(--border-strong);
+    border-radius: var(--radius-md);
+    padding: 1.15rem 1.35rem;
+    display: grid;
+    gap: 0.85rem;
+  }
+
+  @media (min-width: 768px) {
+    .upcoming-card {
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) auto;
+      align-items: center;
+      gap: 1.25rem 1.5rem;
+    }
+  }
+
+  .upcoming-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    min-inline-size: 0;
+  }
+
+  .upcoming-meta p {
+    color: var(--ink-muted);
+    font-size: 0.84rem;
+    line-height: 1.5;
+  }
+
+  .upcoming-features {
+    display: flex;
+    flex-direction: column;
+    gap: 0.32rem;
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    min-inline-size: 0;
+  }
+
+  .upcoming-features li {
+    position: relative;
+    padding-inline-start: 0.9rem;
+  }
+
+  .upcoming-features li::before {
+    content: "·";
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--ink-subtle);
+    font-weight: 700;
+  }
+
+  .soon-pill {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0.38rem 0.78rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--bg);
+    color: var(--ink-muted);
+    font-size: 0.75rem;
+    white-space: nowrap;
+    justify-self: start;
+  }
+
+  /* Transparent Trust Card inside #skill-dialog */
+  .provenance-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    padding: 0.25rem 0.58rem;
+    border-radius: var(--radius-sm);
+    border: 1px solid var(--border-strong);
+    background: var(--surface);
+    color: var(--ink-strong);
+    font-size: 0.74rem;
+    width: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .cap-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.38rem;
+    margin-block-start: 0.15rem;
+  }
+
+  .cap-chip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.35rem;
+    padding: 0.3rem 0.5rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    font-size: 0.71rem;
+    color: var(--ink-muted);
+    min-inline-size: 0;
+  }
+
+  .cap-chip strong {
+    font-family: var(--font-mono);
+    font-weight: 600;
+    color: var(--ink-subtle);
+    flex-shrink: 0;
+  }
+
+  .cap-chip.is-active strong {
+    color: var(--ink-strong);
+  }
+
+  .advisory-note {
+    margin-block-start: 0.45rem;
+    padding: 0.5rem 0.65rem;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    background: var(--surface);
+    color: var(--ink-muted);
+    font-size: 0.72rem;
+    line-height: 1.45;
+  }
+
+  .advisory-note a {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+
+  .side-repo a {
+    text-decoration: none;
+  }
+  .side-repo a:hover {
+    text-decoration: underline;
+  }
+
   /* Respect prefers-reduced-motion per Modern Web Guidance */
   @media (prefers-reduced-motion: reduce) {
     .nav-drawer,

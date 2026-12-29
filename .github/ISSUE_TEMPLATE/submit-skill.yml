@@ -1,0 +1,94 @@
+name: Submit a Community Skill
+description: Submit a free, OSI-licensed AI Agent Skill (SKILL.md) for automated SkillAnvil audit and registry inclusion.
+title: "[Skill Submission]: "
+labels: ["skill-submission"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Submit a free, open-source `SKILL.md` to the **SkillAnvil Verified Skills Directory**.
+        - **Fast track:** Prefer opening a Pull Request adding `registry/community/<slug>.json` (our isolated CI audits it automatically).
+        - **Anti-TOCTOU rule:** Audit badges are bound strictly to an immutable **40-character Git commit SHA** — never floating `main`.
+        - **Accepted licenses:** `MIT`, `Apache-2.0`, `BSD-3-Clause`, `BSD-2-Clause`, `ISC`, `CC0-1.0`.
+
+  - type: input
+    id: slug
+    attributes:
+      label: Skill Slug
+      description: Lowercase kebab-case identifier matching your SKILL.md frontmatter `name`.
+      placeholder: e.g. nextjs-cache-audit
+    validations:
+      required: true
+
+  - type: input
+    id: repo_url
+    attributes:
+      label: Public GitHub Repository URL
+      placeholder: https://github.com/owner/repo
+    validations:
+      required: true
+
+  - type: input
+    id: commit_sha
+    attributes:
+      label: Pinned 40-Character Commit SHA
+      description: Run `git rev-parse HEAD` in your repository. Floating branch names like `main` are rejected.
+      placeholder: e.g. d34955edc2f2c4f1f0b3ab15ee88eaa9711ffe97
+    validations:
+      required: true
+
+  - type: input
+    id: skill_path
+    attributes:
+      label: Path to SKILL.md inside Repository
+      placeholder: e.g. skills/nextjs-cache-audit/SKILL.md
+    validations:
+      required: true
+
+  - type: dropdown
+    id: license
+    attributes:
+      label: SPDX License
+      options:
+        - MIT
+        - Apache-2.0
+        - BSD-3-Clause
+        - BSD-2-Clause
+        - ISC
+        - CC0-1.0
+    validations:
+      required: true
+
+  - type: dropdown
+    id: category
+    attributes:
+      label: Primary Category
+      options:
+        - security
+        - backend
+        - growth
+        - design
+        - devops
+    validations:
+      required: true
+
+  - type: checkboxes
+    id: capabilities
+    attributes:
+      label: Declared Capabilities (Transparent Trust Card)
+      description: Select every capability your skill uses. Automated CI cross-checks these against the pinned tree.
+      options:
+        - label: Prompt-only (no scripts, no MCP, no network calls)
+        - label: Includes executable scripts (`scripts/`)
+        - label: Makes outbound network requests (`curl` / `fetch` / APIs)
+        - label: Configures or interacts with MCP servers
+    validations:
+      required: true
+
+  - type: textarea
+    id: summary
+    attributes:
+      label: Concise Summary & Verification Proof
+      description: 1–2 sentences describing what problem the skill solves + paste output from `npx skillanvil audit <path> --strict`.
+    validations:
+      required: true

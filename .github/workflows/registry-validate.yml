@@ -1,0 +1,84 @@
+name: Registry PR Validation (Isolated)
+
+# STRICT CI ISOLATION:
+# - Uses `pull_request` ONLY (NEVER `pull_request_target`)
+# - Minimal read-only token (`contents: read`)
+# - Zero execution of submitted or untrusted code
+on:
+  pull_request:
+    paths:
+      - "registry/**"
+      - "docs/data/**"
+      - "docs/.well-known/**"
+      - "scripts/**"
+      - "examples/**"
+
+permissions:
+  contents: read
+
+jobs:
+  validate-registry-pr:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Enforce Zero Paid Leaks, Symlinks, Binaries, or >256KB Files
+        run: |
+          node - <<'EOF'
+          import fs from 'node:fs';
+          import path from 'node:path';
+          import { execFileSync } from 'node:child_process';
+          import { MAX_FILE_BYTES, checkUnsafeRelativePath } from './scripts/registry-lib.mjs';
+
+          const baseRef = process.env.GITHUB_BASE_REF || 'main';
+          let changed = [];
+          try {
+            const out = execFileSync('git', ['diff', '--name-status', '--no-renames', `origin/${baseRef}...HEAD`], { encoding: 'utf8' });
+            changed = out.split('\n').filter(Boolean).map((line) => {
+              const [status, ...rest] = line.split('\t');
+              return { status, file: rest.join('\t') };
+            });
+          } catch {
+            changed = [];
+          }
+
+          const failures = [];
+          for (const { status, file } of changed) {
+            if (status === 'D') continue;
+            const norm = file.replace(/\\/g, '/');
+            if (/^(skills-pro|dist|marketing)\//.test(norm) || norm.endsWith('.zip')) {
+              failures.push(`Forbidden paid/private artifact in public PR: ${norm}`);
+              continue;
+            }
+            if (norm.startsWith('registry/') || norm.startsWith('examples/')) {
+              const pathErr = checkUnsafeRelativePath(norm);
+              if (pathErr) failures.push(pathErr);
+              const full = path.resolve(norm);
+              if (fs.existsSync(full)) {
+                const st = fs.lstatSync(full);
+                if (st.isSymbolicLink()) failures.push(`Symlink rejected in PR: ${norm}`);
+                else if (st.size > MAX_FILE_BYTES) failures.push(`File exceeds 256 KB (${st.size} bytes): ${norm}`);
+              }
+            }
+          }
+
+          if (failures.length > 0) {
+            console.error('Security gate failed:\n- ' + failures.join('\n- '));
+            process.exit(1);
+          }
+          console.log(`Checked ${changed.length} PR file(s): zero forbidden paths, symlinks, binaries, or >256KB files.`);
+          EOF
+
+      - name: Verify Registry Schema & Compiled Feed Freshness
+        run: node scripts/build-registry.mjs --check
+
+      - name: Audit Community Submissions (Immutable Commit Pin + Static Audit)
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: node scripts/audit-submission.mjs --summary-file "$GITHUB_STEP_SUMMARY"

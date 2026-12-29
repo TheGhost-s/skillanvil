@@ -1,0 +1,493 @@
+{
+  "schemaVersion": "1.0.0",
+  "skills": [
+    {
+      "slug": "mcp-server-security-hardening",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "security",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": true
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [96, 88, 72, 58, 44, 34, 28, 22],
+      "summary": {
+        "en": {
+          "tag": "MCP Security",
+          "lead": "Hardens MCP client configs and custom Model Context Protocol servers against tool poisoning and supply-chain leaks.",
+          "bullets": [
+            "Scans mcp.json and tool definitions for hidden prompt-injection instructions and rug-pull patterns",
+            "Blocks unpinned npx -y supply-chain execution and flags hardcoded API tokens in env blocks",
+            "Detects unauthenticated 0.0.0.0 bindings and overly broad filesystem or shell permissions",
+            "Ships with executable scripts/audit-mcp.mjs returning machine-readable JSON findings"
+          ]
+        },
+        "ar": {
+          "tag": "أمن MCP",
+          "lead": "يؤمّن إعدادات وخوادم Model Context Protocol ضد تسميم وصف الأدوات، تسريب الأسرار، وحزم npx غير المثبّتة.",
+          "bullets": [
+            "يفحص ملفات mcp.json وتعريفات الأدوات لكشف حقن الأوامر الخفي داخل الأوصاف",
+            "يمنع تشغيل حزم npx -y بدون إصدار محدد ويكشف مفاتيح API النصية داخل env",
+            "يكشف فتح السيرفر على 0.0.0.0 بدون مصادقة وصلاحيات الملفات والأوامر الواسعة",
+            "يأتي مع سكربت scripts/audit-mcp.mjs الجاهز للتشغيل محلياً أو داخل CI"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/mcp-server-security-hardening/scripts/audit-mcp.mjs ./mcp_config.json",
+      "prompt": "Use the mcp-server-security-hardening skill to audit our mcp.json and custom MCP server tools for prompt injection, unpinned npx packages, plaintext tokens, and unsafe 0.0.0.0 bindings.",
+      "files": [
+        { "path": "SKILL.md", "role": "3.1 KB · Grade A" },
+        { "path": "references/mcp-threat-matrix.md", "role": "1.5 KB · Rubric" },
+        { "path": "scripts/audit-mcp.mjs", "role": "3.4 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 832,
+        "monthlyCostUsd": 1.92,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "c9d2a06dd3ff4173710a8d0e3e3cbae5e1246ab204afa9c7ae49787e3a78b984"
+      }
+    },
+    {
+      "slug": "postgres-zero-downtime-migrations",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "backend",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [92, 84, 70, 56, 46, 38, 30, 24],
+      "summary": {
+        "en": {
+          "tag": "Database Ops",
+          "lead": "Audits and rewrites PostgreSQL, Prisma, and Drizzle migrations to eliminate table-locking production outages.",
+          "bullets": [
+            "Flags blocking CREATE INDEX, ADD COLUMN NOT NULL without defaults, and full-table type rewrites",
+            "Enforces lock_timeout, statement_timeout, CONCURRENTLY index creation, and NOT VALID constraints",
+            "Includes PostgreSQL 12–17 lock-level reference matrix for instant agent look-up",
+            "Ships with executable scripts/audit-migration.mjs to gate SQL pull requests in CI"
+          ]
+        },
+        "ar": {
+          "tag": "قواعد البيانات",
+          "lead": "يدقّق ويعيد كتابة هجرات PostgreSQL و Prisma و Drizzle لمنع أقفال الجداول وتوقف الإنتاج.",
+          "bullets": [
+            "يكشف الفهارس المقفلة للجداول وإضافة أعمدة NOT NULL وتغيير الأنواع المسبب لإعادة كتابة الجدول",
+            "يفرض lock_timeout وإنشاء الفهارس بـ CONCURRENTLY وفحص القيود بـ NOT VALID",
+            "يضم مصفوفة أقفال PostgreSQL 12–17 كمرجع مضغوط للوكيل",
+            "يتضمن سكربت scripts/audit-migration.mjs لفحص ملفات SQL تلقائياً قبل الدمج"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/postgres-zero-downtime-migrations/scripts/audit-migration.mjs ./migrations",
+      "prompt": "Use postgres-zero-downtime-migrations to review our SQL/Prisma migrations, rewrite any ACCESS EXCLUSIVE locking statements with expand/contract patterns, and run scripts/audit-migration.mjs.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.7 KB · Grade A" },
+        { "path": "references/lock-matrix.md", "role": "2.0 KB · Rubric" },
+        { "path": "scripts/audit-migration.mjs", "role": "2.8 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 717,
+        "monthlyCostUsd": 1.66,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "679fd58e4a88647f99601c00e251e2a074c3902a437b9c7ef81b0e621c7bed8c"
+      }
+    },
+    {
+      "slug": "saas-billing-hardening",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "backend",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [90, 82, 74, 62, 50, 42, 33, 26],
+      "summary": {
+        "en": {
+          "tag": "Stripe & Polar",
+          "lead": "Hardens SaaS checkout, subscription webhooks, idempotency keys, and entitlement verification across Stripe, Polar, and LemonSqueezy.",
+          "bullets": [
+            "Catches JSON-parsed bodies that break HMAC signature verification on webhook routes",
+            "Enforces persistent database idempotency tables to eliminate duplicate credit or double-charge bugs",
+            "Verifies server-side entitlement checks on protected endpoints and handles refunds/disputes cleanly",
+            "Ships with executable scripts/audit-billing.mjs for instant billing-route static analysis"
+          ]
+        },
+        "ar": {
+          "tag": "أنظمة الدفع",
+          "lead": "يحصّن ربط Stripe و Polar و LemonSqueezy ضد أخطاء تواقيع الـ Webhooks والخصم المكرر وثغرات الصلاحيات.",
+          "bullets": [
+            "يكشف أخطاء قراءة JSON قبل التحقق من توقيع HMAC للـ Webhooks",
+            "يفرض مفاتيح منع التكرار Idempotency في قاعدة البيانات لتفادي تفعيل مكرر أو خصم مزدوج",
+            "يتحقق من فحص صلاحيات المشتركين على الخادم ومعالجة الإلغاء والاسترجاع",
+            "يأتي مع سكربت scripts/audit-billing.mjs لفحص مسارات الدفع فورياً"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/saas-billing-hardening/scripts/audit-billing.mjs ./src/billing",
+      "prompt": "Use saas-billing-hardening to verify our Stripe/Polar webhook handler raw-body HMAC signature checks, database idempotency keys, and server-side subscription entitlement guards.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.8 KB · Grade A" },
+        { "path": "references/webhook-checklist.md", "role": "1.5 KB · Rubric" },
+        { "path": "scripts/audit-billing.mjs", "role": "2.2 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 759,
+        "monthlyCostUsd": 1.75,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "7d90dadba4499857157c4eacb7ebaa8b453f198d125ea6e5ae4270e53cde74a2"
+      }
+    },
+    {
+      "slug": "api-security-stride-audit",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "security",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [94, 86, 75, 60, 48, 36, 29, 21],
+      "summary": {
+        "en": {
+          "tag": "OWASP API",
+          "lead": "Runs structured OWASP API Top 10 and STRIDE threat modeling across REST and GraphQL backends.",
+          "bullets": [
+            "Systematically audits every route for Broken Object-Level Authorization (IDOR) and tenant isolation",
+            "Detects mass-assignment body spreading, unvalidated outbound SSRF URLs, and SQL string interpolation",
+            "Enforces rate-limit tiers, strict schema validation, and non-leaking error payloads",
+            "Ships with executable scripts/scan-routes.mjs for automated endpoint scanning"
+          ]
+        },
+        "ar": {
+          "tag": "أمن الـ API",
+          "lead": "ينفّذ فحص OWASP API Top 10 ونمذجة تهديدات STRIDE على مسارات REST و GraphQL.",
+          "bullets": [
+            "يفحص كل مسار بدقة ضد ثغرات IDOR وتجاوز صلاحيات المستخدمين",
+            "يكشف حقن SQL وتمرير req.body المباشر وثغرات SSRF في الطلبات الخارجية",
+            "يفرض حدود معدل الطلبات Rate Limiting والتحقق الصارم من المدخلات",
+            "يأتي مع سكربت scripts/scan-routes.mjs لمسح مسارات الخادم تلقائياً"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/api-security-stride-audit/scripts/scan-routes.mjs ./src/api",
+      "prompt": "Use api-security-stride-audit to run an OWASP API Top 10 and STRIDE audit across our backend routes, checking for BOLA/IDOR, mass assignment, SSRF, and missing rate limits.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.6 KB · Grade A" },
+        { "path": "references/owasp-api-stride.md", "role": "1.2 KB · Rubric" },
+        { "path": "scripts/scan-routes.mjs", "role": "2.2 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 695,
+        "monthlyCostUsd": 1.61,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "9730408b707109ab99cee6d3a5e78dea7b76a20b10bdbe0f0ca40dd32ee2bb73"
+      }
+    },
+    {
+      "slug": "ai-code-verification-gate",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "growth",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [88, 80, 68, 56, 44, 35, 27, 20],
+      "summary": {
+        "en": {
+          "tag": "Agent QA",
+          "lead": "Eliminates premature \"I fixed it\" agent claims with an evidence-first pre-completion verification protocol.",
+          "bullets": [
+            "Requires fresh post-edit execution of test, lint, and typecheck commands before completion",
+            "Inspects staged diffs for unintended file edits, stray debug logs, and unverified assumptions",
+            "Forces structured evidence summaries with exact commands and exit codes",
+            "Ships with executable scripts/verify-gate.mjs to verify repository state deterministically"
+          ]
+        },
+        "ar": {
+          "tag": "جودة الكود",
+          "lead": "يوقف ادعاء الوكيل بإنهاء المهمة قبل التأكد عبر بوابة تحقق إلزامية بالأدلة بعد آخر تعديل.",
+          "bullets": [
+            "يجبر الوكيل على تشغيل الاختبارات والبناء فعلياً بعد آخر تعديل قبل إعلان الانتهاء",
+            "يراجع الفروقات في git diff لمنع التعديلات الجانبية أو بقايا الكود المؤقت",
+            "يفرض تقديم تقرير أدلة واضح بالأوامر المنفذة ونتائجها الدقيقة",
+            "يتضمن سكربت scripts/verify-gate.mjs للتحقق الآلي من جاهزية المستودع"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/ai-code-verification-gate/scripts/verify-gate.mjs .",
+      "prompt": "Apply ai-code-verification-gate before declaring this task complete: run fresh build/test verification after the final edit, inspect git diff for regressions, and report concrete exit codes.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.5 KB · Grade A" },
+        { "path": "references/evidence-protocol.md", "role": "1.1 KB · Rubric" },
+        { "path": "scripts/verify-gate.mjs", "role": "1.6 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 678,
+        "monthlyCostUsd": 1.57,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "22849e8d06bc00412243e2fa6c4e111793c6c97c15ffb2ee7b1ec38be8252264"
+      }
+    },
+    {
+      "slug": "chrome-extension-revenue-ship",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "growth",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [89, 82, 71, 61, 49, 40, 31, 25],
+      "summary": {
+        "en": {
+          "tag": "Chrome MV3",
+          "lead": "Builds, audits, and packages Manifest V3 Chrome Extensions for first-pass Chrome Web Store approval and monetization.",
+          "bullets": [
+            "Audits manifest.json for over-broad host_permissions, missing icons, and banned remote-code CSP flags",
+            "Includes CWS rejection armor covering permission justification copy and privacy disclosures",
+            "Standardizes offline-resilient Polar.sh / Gumroad license key gating inside Side Panels",
+            "Ships with executable scripts/audit-manifest.mjs that validates real MV3 folders cleanly"
+          ]
+        },
+        "ar": {
+          "tag": "إضافات كروم",
+          "lead": "يبني ويفحص إضافات كروم Manifest V3 لتجاوز مراجعة Chrome Web Store من أول مرة وربط التراخيص.",
+          "bullets": [
+            "يفحص manifest.json ضد الصلاحيات الزائدة وأخطاء CSP المسببة للرفض",
+            "يضم دليل تبرير الصلاحيات وسياسة الخصوصية لتفادي رفض متجر كروم",
+            "يوفر نمطاً نظيفاً لتفعيل مفاتيح تراخيص Gumroad و Polar داخل الإضافة",
+            "يتضمن سكربت scripts/audit-manifest.mjs للتحقق الآلي من حزمة الإضافة"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/chrome-extension-revenue-ship/scripts/audit-manifest.mjs ./chrome-extension",
+      "prompt": "Use chrome-extension-revenue-ship to audit our Manifest V3 manifest.json permissions, service worker lifecycle, CSP rules, and Polar/Gumroad license verification flow before CWS submission.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.8 KB · Grade A" },
+        { "path": "references/cws-rejection-armor.md", "role": "1.5 KB · Rubric" },
+        { "path": "scripts/audit-manifest.mjs", "role": "2.7 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 756,
+        "monthlyCostUsd": 1.75,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "05651cced4f67e1373d899109f3b85692427786585eafa88856e0b0e08fea1cb"
+      }
+    },
+    {
+      "slug": "agent-context-diet",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "growth",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [100, 86, 68, 52, 40, 32, 24, 18],
+      "summary": {
+        "en": {
+          "tag": "Token Ops",
+          "lead": "Profiles and shrinks bloated SKILL.md, CLAUDE.md, AGENTS.md, and Cursor rules by 40–65% without losing instruction fidelity.",
+          "bullets": [
+            "Quantifies per-turn token overhead and projected monthly API spend across balanced and frontier tiers",
+            "Splits monolithic instruction files into lean core triggers + on-demand references/ playbooks",
+            "Strips persona filler, ASCII box art, duplicate rules, and hidden zero-width characters",
+            "Ships with executable scripts/token-budget.mjs to audit entire repos in milliseconds"
+          ]
+        },
+        "ar": {
+          "tag": "توفير التوكنز",
+          "lead": "يحلّل ويضغط ملفات SKILL.md و CLAUDE.md و AGENTS.md بنسبة 40–65% لتخفيض فاتورة التوكنز ومنع تشتت الوكيل.",
+          "bullets": [
+            "يحسب استهلاك التوكنز في كل جولة والتكلفة الشهرية المتوقعة بدقة",
+            "يقسّم الملفات الضخمة إلى تعليمات أساسية خفيفة + ملفات مراجع تُحمّل عند الحاجة فقط",
+            "يزيل الحشو النصي والرسوم النصية والتكرار والأحرف المخفية دون فقدان الدقة",
+            "يتضمن سكربت scripts/token-budget.mjs لتحليل ميزانية السياق للمستودع كاملاً"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/agent-context-diet/scripts/token-budget.mjs .",
+      "prompt": "Use agent-context-diet to profile our CLAUDE.md, AGENTS.md, Cursor rules, and SKILL.md files, then compress context bloat by 40-65% using progressive disclosure without losing precision.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.7 KB · Grade A" },
+        { "path": "references/progressive-disclosure.md", "role": "1.4 KB · Rubric" },
+        { "path": "scripts/token-budget.mjs", "role": "1.7 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 712,
+        "monthlyCostUsd": 1.64,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "c76752f9c852c389691971ae26ea2120bdeeb6dea82d7f27c1c9df402914f1cb"
+      }
+    },
+    {
+      "slug": "indie-launch-growth-engine",
+      "access": "paid",
+      "bundleId": "security-vault",
+      "category": "growth",
+      "license": "Commercial",
+      "provenanceTier": "T3",
+      "capabilities": {
+        "promptOnly": false,
+        "hasScripts": true,
+        "networkAccess": false,
+        "usesMcp": false
+      },
+      "author": {
+        "github": "TheGhost-s",
+        "repo": "skillanvil/pro-vault"
+      },
+      "source": null,
+      "agents": ["antigravity", "claude", "cursor", "codex", "windsurf", "copilot"],
+      "spark": [85, 78, 69, 59, 49, 41, 33, 26],
+      "summary": {
+        "en": {
+          "tag": "Distribution",
+          "lead": "Orchestrates a zero-ad-spend 14-day organic launch funnel for dev tools, SaaS, and digital products.",
+          "bullets": [
+            "Sequenced channel playbooks tailored for developer communities without sounding spammy",
+            "Verifies launch essentials: README value prop, license, public landing page, Privacy Policy, and OG tags",
+            "Structures Gumroad / Polar checkout messaging and technical proof hooks that convert developers",
+            "Ships with executable scripts/launch-readiness.mjs scoring repository launch readiness out of 100"
+          ]
+        },
+        "ar": {
+          "tag": "التسويق والإطلاق",
+          "lead": "يبني خطة إطلاق عضوية لـ 14 يوماً بدون إعلانات مدفوعة عبر GitHub و Show HN و Reddit و X و Product Hunt.",
+          "bullets": [
+            "خطط نشر متسلسلة مخصصة لمجتمعات المطورين بدون أسلوب إعلاني مزعج",
+            "يتحقق من جاهزية المستودع للإطلاق: README، الرخصة، صفحة الهبوط، الخصوصية، ووسوم OG",
+            "ينظم رسائل صفحات الدفع وإثبات القيمة التقنية لتحويل المطورين",
+            "يتضمن سكربت scripts/launch-readiness.mjs لقياس جاهزية الإطلاق من 100"
+          ]
+        }
+      },
+      "installCommand": "npx skillanvil sync ./skills-pro && node skills-pro/indie-launch-growth-engine/scripts/launch-readiness.mjs .",
+      "prompt": "Use indie-launch-growth-engine to audit our repository launch readiness with scripts/launch-readiness.mjs and build a 14-day organic distribution plan across GitHub, Show HN, Reddit, X, and Product Hunt.",
+      "files": [
+        { "path": "SKILL.md", "role": "2.8 KB · Grade A" },
+        { "path": "references/channel-playbooks.md", "role": "1.6 KB · Rubric" },
+        { "path": "scripts/launch-readiness.mjs", "role": "1.7 KB · Node ESM" }
+      ],
+      "audit": {
+        "verdict": "PASS",
+        "grade": "A",
+        "score": 100,
+        "tokens": 753,
+        "monthlyCostUsd": 1.74,
+        "auditedAt": "2026-12-29T00:00:00Z",
+        "auditorVersion": "1.0.0",
+        "pinned_commit_sha": null,
+        "sha256_tree_hash": "026af4bb1493951c96013b4efd563a96acfac5d95687049aa0545e4e7564f6b8"
+      }
+    }
+  ]
+}
