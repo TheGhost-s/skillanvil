@@ -59,7 +59,7 @@
     --fail-ink: light-dark(#b91c1c, #f87171);
 
     --font-sans: "Geist", "IBM Plex Sans Arabic", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    --font-mono: "Geist Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    --font-mono: "Geist Mono", "IBM Plex Sans Arabic", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
     --radius-sm: 6px;
     --radius-md: 10px;
@@ -171,7 +171,9 @@
 
   html[dir="rtl"] .kicker,
   html[dir="rtl"] .tier-kicker,
-  html[dir="rtl"] .hero-tagline {
+  html[dir="rtl"] .hero-tagline,
+  html[dir="rtl"] .mono,
+  html[dir="rtl"] .footer-col h3 {
     letter-spacing: 0;
     text-transform: none;
   }
